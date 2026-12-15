@@ -45,10 +45,6 @@ export const META_THEME_COLORS = {
 
 export const MAIN_NAV: NavItem<Route>[] = [
   {
-    title: "About",
-    href: "/",
-  },
-  {
     title: "Blog",
     href: "/blog",
   },
