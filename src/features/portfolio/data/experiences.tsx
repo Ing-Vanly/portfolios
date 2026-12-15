@@ -4,7 +4,8 @@ export const EXPERIENCES: Experience[] = [
   {
     id: "eocambo",
     companyName: "eOcambo Technology (EOT)",
-    companyWebsite: "https://www.eocambo.com",
+    companyWebsite: "https://eocambo.com/",
+    companyLogo: "/images/companies/eocambo.png",
     location: "Siem Reap, Cambodia",
     locationType: "On-site",
     positions: [
