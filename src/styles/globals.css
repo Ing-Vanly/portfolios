@@ -745,6 +745,7 @@
   --chart-tooltip-foreground: oklch(0.27 0.022 55);
   --dk-background: #faf5ea;
   --dk-foreground: #2b2118;
+  --row-hover: oklch(0.58 0.07 175 / 0.14);
 }
 
 .dark {
@@ -787,6 +788,7 @@
   --chart-tooltip-foreground: oklch(0.94 0.018 88);
   --dk-background: #191613;
   --dk-foreground: #f4ede2;
+  --row-hover: oklch(0.72 0.07 175 / 0.12);
 }
 
 /* Smooth in-page anchor scrolling */
