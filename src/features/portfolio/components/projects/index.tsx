@@ -1,6 +1,7 @@
 import { CollapsibleList } from "@/components/collapsible-list"
 import {
   Panel,
+  PanelContent,
   PanelHeader,
   PanelTitle,
   PanelTitleSup,
@@ -13,8 +14,6 @@ import { ProjectItem } from "./project-item"
 const ID = "projects"
 
 export function Projects() {
-  if (PROJECTS.length === 0) return null
-
   return (
     <Panel id={ID}>
       <PanelHeader>
@@ -25,11 +24,19 @@ export function Projects() {
         </PanelTitle>
       </PanelHeader>
 
-      <CollapsibleList
-        items={PROJECTS}
-        max={4}
-        renderItem={(item) => <ProjectItem project={item} />}
-      />
+      {PROJECTS.length === 0 ? (
+        <PanelContent>
+          <p className="text-sm text-muted-foreground">
+            Selected work is on the way. Check back soon.
+          </p>
+        </PanelContent>
+      ) : (
+        <CollapsibleList
+          items={PROJECTS}
+          max={4}
+          renderItem={(item) => <ProjectItem project={item} />}
+        />
+      )}
     </Panel>
   )
 }

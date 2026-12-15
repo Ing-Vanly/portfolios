@@ -788,3 +788,10 @@
   --dk-background: #191613;
   --dk-foreground: #f4ede2;
 }
+
+/* Smooth in-page anchor scrolling */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

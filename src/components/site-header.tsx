@@ -69,7 +69,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <a
             href={`mailto:${decodeEmail(USER.emailB64)}`}
-            className="ml-1.5 hidden h-8 items-center gap-1 rounded-full bg-accent pr-2.5 pl-3.5 text-sm font-medium text-accent-foreground transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            className="ml-1.5 hidden h-8 shrink-0 items-center gap-1 rounded-full bg-accent pr-2.5 pl-3.5 text-sm font-medium whitespace-nowrap text-accent-foreground transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
             Let&apos;s talk
             <ArrowUpRightIcon className="size-3.5" aria-hidden />

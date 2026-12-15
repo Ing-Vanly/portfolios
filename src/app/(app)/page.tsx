@@ -12,6 +12,7 @@ import { FrameWidthDimension } from "@/features/portfolio/components/frame-width
 import { Hello } from "@/features/portfolio/components/hello"
 import { Overview } from "@/features/portfolio/components/overview"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
+import { Projects } from "@/features/portfolio/components/projects"
 import { SeparatorHeightDimension } from "@/features/portfolio/components/separator-height-dimension"
 import { SocialLinks } from "@/features/portfolio/components/social-links"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
@@ -53,6 +54,7 @@ export default function HomePage() {
           <Separator />
 
           <Hello />
+          <Projects />
           <TechStack />
           <Separator />
 
