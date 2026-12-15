@@ -15,6 +15,8 @@ import { metalClickSound } from "@/lib/soundcn/metal-click"
 import { useSound } from "@/hooks/soundcn/use-sound"
 
 import {
+  ISO_ANGLE_RADIUS,
+  ISO_ANGLE_VERTEX,
   ISO_FRONTS,
   ISO_HEIGHT,
   ISO_SIDES,
@@ -30,9 +32,34 @@ const transition: Transition = {
   stiffness: 200,
 }
 
+const ANGLE = Math.PI / 6
+const SLOPE = Math.tan(ANGLE)
+const ARC_START = {
+  x: ISO_ANGLE_VERTEX.x + ISO_ANGLE_RADIUS,
+  y: ISO_ANGLE_VERTEX.y,
+}
+const ARC_END = {
+  x: ISO_ANGLE_VERTEX.x + ISO_ANGLE_RADIUS * Math.cos(ANGLE),
+  y: ISO_ANGLE_VERTEX.y + ISO_ANGLE_RADIUS * Math.sin(ANGLE),
+}
+const ANGLE_LABEL = {
+  x: ISO_ANGLE_VERTEX.x + (ISO_ANGLE_RADIUS + 16) * Math.cos(ANGLE / 2),
+  y: ISO_ANGLE_VERTEX.y + (ISO_ANGLE_RADIUS + 16) * Math.sin(ANGLE / 2),
+}
+const ANGLE_ARROW = "M0 0 8-3v6Z"
+
+const GUIDE_LINES = [
+  ...[-120, 120, 360, 600].map(
+    (offset) => `M0 ${offset}L${ISO_WIDTH} ${offset - ISO_WIDTH * SLOPE}`
+  ),
+  ...[-120, 120, 360, 600].map(
+    (offset) => `M0 ${offset}L${ISO_WIDTH} ${offset + ISO_WIDTH * SLOPE}`
+  ),
+]
+
 /**
- * The logomark extruded on an isometric grid. Every filled pixel of the
- * monogram is a solid block; the light source follows the cursor.
+ * The logomark extruded on an isometric grid. Every filled pixel is a solid
+ * block; the top faces carry the hatch, and the light follows the cursor.
  */
 export function BrandMarkIsometric() {
   const id = useId()
@@ -87,7 +114,7 @@ export function BrandMarkIsometric() {
   return (
     <motion.svg
       ref={ref}
-      className="h-auto w-full touch-manipulation overflow-visible [--face:color-mix(in_oklab,var(--foreground)_4%,var(--background))] [--front:color-mix(in_oklab,var(--foreground)_13%,var(--background))] [--pattern:color-mix(in_oklab,var(--foreground)_12%,var(--background))] [--side:color-mix(in_oklab,var(--foreground)_8%,var(--background))] [--stroke:color-mix(in_oklab,var(--foreground)_16%,var(--background))]"
+      className="h-auto w-full touch-manipulation overflow-visible [--pattern:color-mix(in_oklab,var(--foreground)_12%,var(--background))] [--stroke:color-mix(in_oklab,var(--foreground)_16%,var(--background))]"
       viewBox={`0 0 ${ISO_WIDTH} ${ISO_HEIGHT}`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -132,6 +159,12 @@ export function BrandMarkIsometric() {
         </motion.radialGradient>
       </defs>
 
+      <g className="stroke-line" strokeWidth="1" strokeDasharray="4 2">
+        {GUIDE_LINES.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+
       <motion.g
         variants={{
           normal: { y: 0 },
@@ -142,31 +175,67 @@ export function BrandMarkIsometric() {
         <g transform={ISO_TRANSFORM}>
           <path
             d={ISO_FRONTS}
-            fill="var(--front)"
+            fill="var(--background)"
             stroke="var(--stroke)"
             strokeWidth="1"
           />
           <path
             d={ISO_SIDES}
-            fill="var(--side)"
+            fill="var(--background)"
             stroke="var(--stroke)"
             strokeWidth="1"
           />
           <path
             d={ISO_TOPS}
-            fill="var(--face)"
+            fill="var(--background)"
             stroke="var(--stroke)"
             strokeWidth="1"
           />
           <path d={ISO_TOPS} fill={`url(#${ids.facePattern})`} />
           <path
-            d={ISO_TOPS}
+            d={ISO_FRONTS + ISO_SIDES + ISO_TOPS}
             fill="none"
             stroke={`url(#${ids.radialGradient})`}
             strokeWidth="1"
           />
         </g>
       </motion.g>
+
+      <g
+        className="pointer-events-none text-dimension max-sm:hidden"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinejoin="round"
+      >
+        <path
+          d={`M${ISO_ANGLE_VERTEX.x} ${ISO_ANGLE_VERTEX.y}H${ARC_START.x + 12}`}
+        />
+        <path
+          d={`M${ARC_START.x} ${ARC_START.y}A${ISO_ANGLE_RADIUS} ${ISO_ANGLE_RADIUS} 0 0 1 ${ARC_END.x} ${ARC_END.y}`}
+        />
+        <path
+          className="fill-background"
+          d={ANGLE_ARROW}
+          transform={`translate(${ARC_START.x} ${ARC_START.y}) rotate(90)`}
+        />
+        <path
+          className="fill-background"
+          d={ANGLE_ARROW}
+          transform={`translate(${ARC_END.x} ${ARC_END.y}) rotate(-60)`}
+        />
+        <text
+          className="fill-dimension-foreground font-mono select-none"
+          x={ANGLE_LABEL.x}
+          y={ANGLE_LABEL.y}
+          stroke="none"
+          fontSize="12"
+          textAnchor="middle"
+          dominantBaseline="central"
+        >
+          30°
+        </text>
+      </g>
     </motion.svg>
   )
 }
