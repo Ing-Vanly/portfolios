@@ -1,4 +1,3 @@
-import { Tag } from "@/components/ui/tag"
 import {
   Marquee,
   MarqueeContent,
@@ -24,34 +23,39 @@ export function TechStack() {
         </PanelTitle>
       </PanelHeader>
 
-      <div className="space-y-2 border-b border-line py-3">
-        <Marquee>
-          <MarqueeFade side="left" className="w-12" />
-          <MarqueeFade side="right" className="w-12" />
-          <MarqueeContent speed={32} direction="right">
-            {MARQUEE_SKILLS.filter((_, index) => index % 2 === 0).map(
-              (skill) => (
-                <MarqueeItem key={skill} className="mx-1">
-                  <Tag className="px-3 py-1 whitespace-nowrap">{skill}</Tag>
+      <div className="relative overflow-hidden border-b border-line py-8">
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 rotate-[1.8deg] opacity-50">
+          <Marquee className="py-1.5">
+            <MarqueeContent speed={22} direction="right">
+              {MARQUEE_SKILLS.map((skill) => (
+                <MarqueeItem
+                  key={`ghost-${skill}`}
+                  className="mx-0 flex items-center"
+                >
+                  <span className="px-4 font-mono text-sm font-semibold tracking-wide whitespace-nowrap text-transparent uppercase [-webkit-text-stroke:1px_var(--muted-foreground)]">
+                    {skill}
+                  </span>
+                  <span className="text-sm text-muted-foreground/60">✦</span>
                 </MarqueeItem>
-              )
-            )}
-          </MarqueeContent>
-        </Marquee>
+              ))}
+            </MarqueeContent>
+          </Marquee>
+        </div>
 
-        <Marquee>
-          <MarqueeFade side="left" className="w-12" />
-          <MarqueeFade side="right" className="w-12" />
-          <MarqueeContent speed={28} direction="left">
-            {MARQUEE_SKILLS.filter((_, index) => index % 2 === 1).map(
-              (skill) => (
-                <MarqueeItem key={skill} className="mx-1">
-                  <Tag className="px-3 py-1 whitespace-nowrap">{skill}</Tag>
+        <div className="-mx-4 rotate-[-2.5deg] sm:-mx-6">
+          <Marquee className="bg-accent py-2.5 text-accent-foreground">
+            <MarqueeContent speed={34} direction="left">
+              {MARQUEE_SKILLS.map((skill) => (
+                <MarqueeItem key={skill} className="mx-0 flex items-center">
+                  <span className="px-4 text-base font-semibold tracking-wide whitespace-nowrap uppercase">
+                    {skill}
+                  </span>
+                  <span className="text-accent-foreground/70">✦</span>
                 </MarqueeItem>
-              )
-            )}
-          </MarqueeContent>
-        </Marquee>
+              ))}
+            </MarqueeContent>
+          </Marquee>
+        </div>
       </div>
 
       <div className="relative [--badge-height:--spacing(6)] [--col-left-width:--spacing(48)]">
