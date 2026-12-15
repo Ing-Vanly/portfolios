@@ -2,6 +2,32 @@ import type { Project } from "../types/projects"
 
 export const PROJECTS: Project[] = [
   {
+    id: "begood-website",
+    title: "Be Good Consultancy Website",
+    period: {
+      start: "2026",
+      end: "2026",
+    },
+    link: "https://begoodconsultancy.com/",
+    skills: ["WordPress", "Web Development", "SEO", "Responsive Design"],
+    description:
+      "Company website for Be Good Consultancy — a strategy, marketing, and AI agency in Siem Reap, Cambodia.",
+    isExpanded: false,
+  },
+  {
+    id: "siem-reap-life",
+    title: "Siem Reap Life",
+    period: {
+      start: "2026",
+      end: "2026",
+    },
+    link: "https://siemreaplife.com/",
+    skills: ["WordPress", "Web Development", "SEO"],
+    description:
+      "Local discovery website for Siem Reap — what's on, where to eat, and what matters for people living in and visiting the city.",
+    isExpanded: false,
+  },
+  {
     id: "ebook-cambodia",
     title: "Ebook Cambodia",
     period: {

@@ -74,8 +74,12 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
       </div>
 
       <div className="relative space-y-4 before:absolute before:left-3 before:h-full before:w-px before:bg-border">
-        {experience.positions.map((position) => (
-          <ExperiencePositionItem key={position.id} position={position} />
+        {experience.positions.map((position, index) => (
+          <ExperiencePositionItem
+            key={position.id}
+            position={position}
+            direction={index % 2 === 0 ? "right" : "left"}
+          />
         ))}
       </div>
     </div>

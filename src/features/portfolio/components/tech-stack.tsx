@@ -1,3 +1,12 @@
+import { Tag } from "@/components/ui/tag"
+import {
+  Marquee,
+  MarqueeContent,
+  MarqueeFade,
+  MarqueeItem,
+} from "@/components/kibo-ui/marquee"
+
+import { EXPERIENCES } from "../data/experiences"
 import { TECH_STACK } from "../data/tech-stack"
 import type { TechStack as TechStackType } from "../types/tech-stack"
 import { Panel, PanelHeader, PanelTitle } from "./panel"
@@ -14,6 +23,36 @@ export function TechStack() {
           <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
+
+      <div className="space-y-2 border-b border-line py-3">
+        <Marquee>
+          <MarqueeFade side="left" className="w-12" />
+          <MarqueeFade side="right" className="w-12" />
+          <MarqueeContent speed={32} direction="right">
+            {MARQUEE_SKILLS.filter((_, index) => index % 2 === 0).map(
+              (skill) => (
+                <MarqueeItem key={skill} className="mx-1">
+                  <Tag className="px-3 py-1 whitespace-nowrap">{skill}</Tag>
+                </MarqueeItem>
+              )
+            )}
+          </MarqueeContent>
+        </Marquee>
+
+        <Marquee>
+          <MarqueeFade side="left" className="w-12" />
+          <MarqueeFade side="right" className="w-12" />
+          <MarqueeContent speed={28} direction="left">
+            {MARQUEE_SKILLS.filter((_, index) => index % 2 === 1).map(
+              (skill) => (
+                <MarqueeItem key={skill} className="mx-1">
+                  <Tag className="px-3 py-1 whitespace-nowrap">{skill}</Tag>
+                </MarqueeItem>
+              )
+            )}
+          </MarqueeContent>
+        </Marquee>
+      </div>
 
       <div className="relative [--badge-height:--spacing(6)] [--col-left-width:--spacing(48)]">
         <div
@@ -82,3 +121,12 @@ function groupByCategory(
     return acc
   }, {})
 }
+
+const MARQUEE_SKILLS = Array.from(
+  new Set([
+    ...EXPERIENCES.flatMap((experience) =>
+      experience.positions.flatMap((position) => position.skills ?? [])
+    ),
+    ...TECH_STACK.flatMap((item) => [item.title]),
+  ])
+)

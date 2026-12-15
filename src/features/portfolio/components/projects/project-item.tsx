@@ -7,7 +7,6 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 import { IconTile } from "@/components/ui/icon-tile"
-import { Tag } from "@/components/ui/tag"
 import {
   Tooltip,
   TooltipContent,
@@ -18,15 +17,18 @@ import {
   CollapsibleChevronsUpDownIcon,
 } from "@/components/collapsible-animated"
 import { Markdown } from "@/components/markdown"
+import { TagMarquee } from "@/components/tag-marquee"
 
 import type { Project } from "../../types/projects"
 
 export function ProjectItem({
   className,
   project,
+  direction = "left",
 }: {
   className?: string
   project: Project
+  direction?: "left" | "right"
 }) {
   const { start, end } = project.period
   const isOngoing = !end
@@ -36,7 +38,7 @@ export function ProjectItem({
     <Collapsible className={className} defaultOpen={project.isExpanded}>
       {/* Only the title is the trigger (accordion pattern); its overlay keeps
           the whole row clickable, while the project link sits above it. */}
-      <div className="relative flex items-center hover:bg-(--row-hover)">
+      <div className="relative flex items-center">
         <IconTile className="mx-4">{project.icon ?? <BoxIcon />}</IconTile>
 
         <div className="flex flex-1 items-center gap-2 border-l border-dashed border-line p-4">
@@ -104,15 +106,7 @@ export function ProjectItem({
             </div>
           )}
 
-          {project.skills.length > 0 && (
-            <ul className="flex flex-wrap gap-1.5">
-              {project.skills.map((skill, index) => (
-                <li key={index} className="flex">
-                  <Tag>{skill}</Tag>
-                </li>
-              ))}
-            </ul>
-          )}
+          {project.skills.length > 0 && <TagMarquee items={project.skills} />}
         </div>
       </CollapsibleContent>
     </Collapsible>

@@ -1,5 +1,5 @@
 import { differenceInMonths, parse } from "date-fns"
-import { BriefcaseBusinessIcon, InfinityIcon } from "lucide-react"
+import { BriefcaseBusinessIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import {
@@ -8,22 +8,23 @@ import {
 } from "@/components/ui/collapsible"
 import { IconTile } from "@/components/ui/icon-tile"
 import { Separator } from "@/components/ui/separator"
-import { Tag } from "@/components/ui/tag"
 import {
   Collapsible,
   CollapsibleChevronsUpDownIcon,
 } from "@/components/collapsible-animated"
 import { Markdown } from "@/components/markdown"
+import { TagMarquee } from "@/components/tag-marquee"
 import type { ExperiencePosition } from "@/features/portfolio/types/experiences"
 
 export function ExperiencePositionItem({
   position,
+  direction = "left",
 }: {
   position: ExperiencePosition
+  direction?: "left" | "right"
 }) {
   const { start, end } = position.employmentPeriod
-  const isOngoing = !end
-  const duration = formatDuration(start, end)
+  const duration = position.durationLabel ?? formatDuration(start, end)
 
   return (
     <Collapsible
@@ -38,7 +39,7 @@ export function ExperiencePositionItem({
       <CollapsibleTrigger
         className={cn(
           "group block w-full text-left",
-          "relative isolate before:absolute before:-top-1 before:-right-1 before:-bottom-1.5 before:left-7 before:-z-1 before:rounded-md before:transition-[background-color] before:duration-200 before:ease-out hover:before:bg-(--row-hover)",
+          "relative isolate before:absolute before:-top-1 before:-right-1 before:-bottom-1.5 before:left-7 before:-z-1 before:rounded-md",
           "outline-none focus-visible:before:inset-ring-2 focus-visible:before:inset-ring-ring/50",
           "data-disabled:before:content-none"
         )}
@@ -73,15 +74,11 @@ export function ExperiencePositionItem({
             <dt className="sr-only">Employment Period</dt>
             <dd className="flex items-center gap-0.5 tabular-nums">
               <span>{start}</span>
-              <span className="font-mono">—</span>
-              {isOngoing ? (
-                <InfinityIcon
-                  className="size-4.5 translate-y-[0.5px]"
-                  aria-label="Present"
-                  strokeWidth={1.5}
-                />
-              ) : (
-                <span>{end}</span>
+              {end && (
+                <>
+                  <span className="font-mono">—</span>
+                  <span>{end}</span>
+                </>
               )}
             </dd>
           </div>
@@ -111,13 +108,11 @@ export function ExperiencePositionItem({
       </CollapsibleContent>
 
       {Array.isArray(position.skills) && position.skills.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5 pt-3 pl-9">
-          {position.skills.map((skill, index) => (
-            <li key={index} className="flex">
-              <Tag>{skill}</Tag>
-            </li>
-          ))}
-        </ul>
+        <TagMarquee
+          items={position.skills}
+          direction={direction}
+          className="pt-3 pl-9"
+        />
       )}
     </Collapsible>
   )

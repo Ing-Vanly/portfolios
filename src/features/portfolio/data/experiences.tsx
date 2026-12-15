@@ -2,6 +2,39 @@ import type { Experience } from "@/features/portfolio/types/experiences"
 
 export const EXPERIENCES: Experience[] = [
   {
+    id: "begood",
+    companyName: "BeGoodConsultancy",
+    companyWebsite: "https://begoodconsultancy.com/",
+    companyLogo: "/images/companies/begood-favicon.png",
+    location: "Siem Reap, Cambodia",
+    locationType: "On-site",
+    positions: [
+      {
+        id: "junior-web-developer",
+        title: "Junior Web Developer",
+        employmentPeriod: {
+          start: "10.2027",
+          end: "11.2027",
+        },
+        employmentType: "Full-time",
+        durationLabel: "1m",
+        description: `- Develop and maintain WordPress websites and front-end interfaces.
+- Build responsive, user-friendly pages and manage content updates.
+- Optimize website performance, responsiveness, and on-page SEO.
+- Troubleshoot and resolve bugs, content issues, and production fixes.
+- Work on the company website ([begoodconsultancy.com](https://begoodconsultancy.com/)) and [siemreaplife.com](https://siemreaplife.com/).`,
+        skills: [
+          "WordPress",
+          "Front-End Development",
+          "Responsive Design",
+          "SEO",
+        ],
+        isExpanded: true,
+      },
+    ],
+    isCurrentEmployer: false,
+  },
+  {
     id: "eocambo",
     companyName: "eOcambo Technology (EOT)",
     companyWebsite: "https://eocambo.com/",
@@ -49,14 +82,7 @@ export const EXPERIENCES: Experience[] = [
 - Learned and applied MVC architecture and backend best practices.
 - Assisted in integrating frontend interfaces with backend APIs.
 - Collaborated with frontend developers to ensure proper data flow and UI functionality.`,
-        skills: [
-          "Laravel",
-          "PHP",
-          "RESTful APIs",
-          "MySQL",
-          "Debugging",
-          "Quality Assurance",
-        ],
+        skills: ["Laravel", "PHP", "RESTful APIs", "MySQL", "Debugging"],
         isExpanded: false,
       },
     ],

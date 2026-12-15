@@ -745,7 +745,7 @@
   --chart-tooltip-foreground: oklch(0.27 0.022 55);
   --dk-background: #faf5ea;
   --dk-foreground: #2b2118;
-  --row-hover: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --row-hover: color-mix(in oklab, var(--accent) 12%, transparent);
 }
 
 .dark {
@@ -788,7 +788,7 @@
   --chart-tooltip-foreground: oklch(0.94 0.018 88);
   --dk-background: #191613;
   --dk-foreground: #f4ede2;
-  --row-hover: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --row-hover: color-mix(in oklab, var(--accent) 10%, transparent);
 }
 
 /* Smooth in-page anchor scrolling */

@@ -13,6 +13,8 @@ export type ExperiencePosition = {
   }
   /** Full-time | Part-time | Contract | Internship, etc. */
   employmentType?: string
+  /** Optional display override for the computed duration (e.g. "1m"). */
+  durationLabel?: string
   description?: string
   /** UI icon to represent the role type. */
   icon?: React.ReactElement

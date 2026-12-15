@@ -23,13 +23,17 @@ export function Education() {
         </PanelTitle>
       </PanelHeader>
 
-      {EDUCATION.map((item) => (
+      {EDUCATION.map((item, index) => (
         <div
           key={item.id}
           id={`education-${item.id}`}
           className="screen-line-bottom scroll-mt-14 p-4"
         >
-          <EducationItem key={item.id} item={item} />
+          <EducationItem
+            key={item.id}
+            item={item}
+            direction={index % 2 === 0 ? "left" : "right"}
+          />
         </div>
       ))}
     </Panel>

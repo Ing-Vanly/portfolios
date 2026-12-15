@@ -19,7 +19,7 @@ export function CollapsibleList<T>({
   max?: number
 
   keyExtractor?: (item: T) => string
-  renderItem: (item: T) => React.ReactNode
+  renderItem: (item: T, index: number) => React.ReactNode
 }) {
   return (
     <Collapsible className="group/collapsible">
@@ -31,7 +31,7 @@ export function CollapsibleList<T>({
             }
             className="border-b border-line"
           >
-            {renderItem(item)}
+            {renderItem(item, index)}
           </li>
         ))}
       </ul>
@@ -46,7 +46,7 @@ export function CollapsibleList<T>({
             }
             className="border-b border-line"
           >
-            {renderItem(item)}
+            {renderItem(item, max + index)}
           </li>
         ))}
       </CollapsibleContent>
