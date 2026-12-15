@@ -1,250 +1,112 @@
-import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
-import type { BuildInfo } from "@/lib/build-info"
-import { getBuildInfo, getStack } from "@/lib/build-info"
-import { cn } from "@/lib/utils"
-import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
-import { SOCIAL } from "@/features/portfolio/data/social-links"
+import Link from "next/link"
+import { decodeEmail } from "@/utils/string"
+import { addQueryParams } from "@/utils/url"
+import { ArrowUpRightIcon } from "lucide-react"
+
+import {
+  LICENSE,
+  SITE_INFO,
+  SOURCE_CODE_GITHUB_URL,
+  UTM_PARAMS,
+} from "@/config/site"
+import { BrandMark } from "@/components/brand-mark"
+import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
-// Imported here rather than through `@/config/site`, which client components
-// pull in, to keep the manifest out of client bundles.
-import packageJson from "../../package.json"
-import { BrandMark } from "./brand-mark"
-
-const OPENPANEL_URL =
-  "https://openpanel.dev?utm_source=ingvanly.dev&utm_medium=referral&utm_campaign=footer"
-
-// Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
-// would read `ingvanly.localhost` in dev.
-const SITE_TITLE = "ingvanly.dev"
-
-const SITE_SUBTITLE = packageJson.description
+const EXPLORE_LINKS = [
+  { title: "Blog", href: "/blog", external: false },
+  { title: "Components", href: "/components", external: false },
+  { title: "Blocks", href: "/blocks", external: false },
+  { title: "Source code", href: SOURCE_CODE_GITHUB_URL, external: true },
+  { title: LICENSE.name, href: LICENSE.url, external: true },
+]
 
 export function SiteFooterCad() {
-  const xLink = SOCIAL.x
-  const githubLink = SOCIAL.github
-  const linkedinLink = SOCIAL.linkedin
-
-  const build = getBuildInfo()
-  const stack = getStack()
+  const email = decodeEmail(USER.emailB64)
+  const year = new Date().getFullYear()
 
   return (
-    <footer className="max-w-screen overflow-x-clip px-2">
-      <div className="mx-auto border-x border-x-line group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
-        <div className="screen-line-top screen-line-bottom before:z-1">
-          <div className="stripe-divider h-12" />
-        </div>
-
-        <div className="relative">
-          <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-4 py-3">
-            <span className="text-3xl/none font-medium text-background [-webkit-text-stroke:1px_var(--foreground)] [paint-order:stroke_fill]">
-              {SITE_TITLE}
-            </span>
-            <span className="text-sm text-muted-foreground">
-              {SITE_SUBTITLE}
-            </span>
-          </div>
-
-          <dl className="grid grid-cols-2 gap-px bg-line font-mono md:grid-cols-4">
-            <Field label="Crafted by">
+    <footer className="px-2 pt-8 pb-2">
+      <div className="mx-auto max-w-7xl rounded-4xl bg-[#1b1612] text-[#f4ede2] ring-1 ring-black/5 dark:ring-white/5">
+        <div className="mx-auto max-w-5xl px-6 py-12 sm:px-10 sm:py-16">
+          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <BrandMark className="h-6 shrink-0" />
+                <span className="font-heading text-2xl/none font-medium tracking-tight">
+                  Ing Vanly<span className="text-accent">.</span>
+                </span>
+              </div>
+              <p className="mt-4 max-w-xs text-sm/relaxed text-[#f4ede2]/65">
+                {USER.bio}
+              </p>
               <a
-                className="link-underline"
-                href={xLink.href}
-                target="_blank"
-                rel="noopener"
+                href={`mailto:${email}`}
+                className="mt-6 inline-flex h-10 items-center gap-1.5 rounded-full bg-accent pr-4 pl-5 text-sm font-medium text-[#1b1612] transition-transform hover:-translate-y-0.5"
               >
-                {xLink.handle}
+                {email}
+                <ArrowUpRightIcon className="size-4" aria-hidden />
               </a>
-            </Field>
+            </div>
 
-            <Field label="Build">
-              <BuildValue build={build} />
-            </Field>
-
-            <Field label="Date">
-              <time dateTime={build.date}>{build.date}</time>
-            </Field>
-
-            <Field label="Deployed on">
-              <span className="font-sans" aria-hidden>
-                ▲
-              </span>
-              <span className="sr-only">Vercel</span>
-            </Field>
-
-            <Field label="Source code">
-              <a
-                className="link-underline"
-                href={SOURCE_CODE_GITHUB_URL}
-                target="_blank"
-                rel="noopener"
-              >
-                GitHub
-              </a>
-            </Field>
-
-            <Field label="License">
-              <a
-                className="link-underline"
-                href={LICENSE.url}
-                target="_blank"
-                rel="noopener"
-              >
-                {LICENSE.name}
-              </a>
-            </Field>
-
-            <Field className="col-span-2" label="Stack">
-              <ul className="flex flex-col gap-1">
-                {stack.map(({ name, version }) => (
-                  <li key={name}>
-                    {name}@{version}
+            <div>
+              <h2 className="font-heading text-lg">Explore</h2>
+              <ul className="mt-4 flex flex-col gap-2.5 text-sm text-[#f4ede2]/70">
+                {EXPLORE_LINKS.map((link) => (
+                  <li key={link.title}>
+                    {link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener"
+                        className="transition-colors hover:text-accent"
+                      >
+                        {link.title}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href as "/blog" | "/components" | "/blocks"}
+                        className="transition-colors hover:text-accent"
+                      >
+                        {link.title}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
-            </Field>
+            </div>
 
-            <Field label="Analytics">
-              <a
-                className="link-underline"
-                href={OPENPANEL_URL}
-                target="_blank"
-                rel="noopener"
-              >
-                OpenPanel
-              </a>
-            </Field>
-
-            <Field label="For agents">
-              <ul className="flex flex-col gap-1">
-                <li>
-                  <a
-                    className="link-underline"
-                    href="/llms.txt"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    llms.txt
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="link-underline"
-                    href="/index.md"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    index.md
-                  </a>
-                </li>
+            <div>
+              <h2 className="font-heading text-lg">Elsewhere</h2>
+              <ul className="mt-4 flex flex-col gap-2.5 text-sm text-[#f4ede2]/70">
+                {SOCIAL_LINKS.map((link) => (
+                  <li key={link.name}>
+                    <a
+                      href={addQueryParams(link.href, UTM_PARAMS)}
+                      target="_blank"
+                      rel="noopener"
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-accent"
+                    >
+                      {link.title}
+                      <span className="text-[#f4ede2]/40">{link.handle}</span>
+                    </a>
+                  </li>
+                ))}
               </ul>
-            </Field>
+              <p className="mt-5 font-mono text-[11px] text-[#f4ede2]/45">
+                {USER.address}
+              </p>
+            </div>
+          </div>
 
-            <Field label="Links">
-              <ul className="flex flex-col gap-1">
-                <li>
-                  <a
-                    className="link-underline"
-                    href={xLink.href}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    X
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="link-underline"
-                    href={githubLink.href}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="link-underline"
-                    href={linkedinLink.href}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    LinkedIn
-                  </a>
-                </li>
-              </ul>
-            </Field>
-
-            <Field label="Approved by">
-              <div className="flex h-full flex-col justify-end gap-2">
-                <BrandMark className="h-8 max-w-full self-start text-foreground" />
-                <span className="border-t border-line pt-2 font-sans text-sm/none font-medium tracking-wide uppercase">
-                  {USER.displayName}
-                </span>
-              </div>
-            </Field>
-          </dl>
+          <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-5 text-xs text-[#f4ede2]/50 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {year} {USER.displayName}. All rights reserved.
+            </p>
+            <p>{SITE_INFO.url.replace(/^https?:\/\//, "")}</p>
+          </div>
         </div>
       </div>
-
-      <SiteFooterInteractiveLogotype />
-
-      <div className="h-(--fade-bottom-height)" />
-      <div className="pb-[env(safe-area-inset-bottom,0)]" />
     </footer>
-  )
-}
-
-function BuildValue({ build }: { build: BuildInfo }) {
-  if (!build.commitShortSha) {
-    return <span className="text-muted-foreground">unavailable</span>
-  }
-
-  return (
-    <>
-      {build.commitUrl ? (
-        <a
-          className="link-underline"
-          href={build.commitUrl}
-          target="_blank"
-          rel="noopener"
-        >
-          {build.commitShortSha}
-        </a>
-      ) : (
-        build.commitShortSha
-      )}
-
-      {build.environment !== "production" && (
-        <span className="text-muted-foreground">
-          {" "}
-          ({build.environment === "development" ? "local" : build.environment})
-        </span>
-      )}
-    </>
-  )
-}
-
-function Field({
-  className,
-  label,
-  children,
-}: {
-  className?: string
-  label: string
-  children: React.ReactNode
-}) {
-  return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-col gap-1 bg-background px-4 py-3",
-        className
-      )}
-    >
-      <dt className="text-[0.625rem]/4 font-medium tracking-wider text-muted-foreground uppercase">
-        {label}
-      </dt>
-      <dd className="flex-1 text-sm">{children}</dd>
-    </div>
   )
 }
