@@ -46,12 +46,9 @@ export function SiteHeader() {
           <Link
             href="/"
             aria-label="Home"
-            className="group flex shrink-0 items-center gap-2.5"
+            className="group flex shrink-0 items-center"
           >
             <BrandMark className="h-6 shrink-0 text-foreground transition-transform duration-300 group-hover:-rotate-3" />
-            <span className="hidden font-heading text-xl/none font-medium tracking-tight sm:inline">
-              Ing Vanly<span className="text-accent">.</span>
-            </span>
           </Link>
         </BrandContextMenu>
 
