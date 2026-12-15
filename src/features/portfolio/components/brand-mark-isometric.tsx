@@ -114,7 +114,7 @@ export function BrandMarkIsometric() {
   return (
     <motion.svg
       ref={ref}
-      className="h-auto w-full touch-manipulation [--pattern:color-mix(in_oklab,var(--foreground)_12%,var(--background))] [--stroke:color-mix(in_oklab,var(--foreground)_16%,var(--background))]"
+      className="h-auto w-full touch-manipulation overflow-visible [--pattern:color-mix(in_oklab,var(--foreground)_12%,var(--background))] [--stroke:color-mix(in_oklab,var(--foreground)_16%,var(--background))]"
       viewBox={`0 0 ${ISO_WIDTH} ${ISO_HEIGHT}`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
