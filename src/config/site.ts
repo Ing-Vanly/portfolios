@@ -49,6 +49,10 @@ export const MAIN_NAV: NavItem<Route>[] = [
     href: "/#projects" as Route,
   },
   {
+    title: "Experience",
+    href: "/#experience" as Route,
+  },
+  {
     title: "Skills",
     href: "/#stack" as Route,
   },
