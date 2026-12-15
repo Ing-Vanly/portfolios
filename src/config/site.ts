@@ -6,7 +6,7 @@ import { USER } from "@/features/portfolio/data/user"
 
 export const SITE_INFO = {
   name: USER.displayName,
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://ingvanly.com",
+  url: process.env.NEXT_PUBLIC_APP_URL || "https://ingvanly.dev",
   ogImage: USER.ogImage,
   ogVideo: USER.ogVideo,
   description: USER.bio,
@@ -70,5 +70,5 @@ export const SOURCE_CODE_GITHUB_URL = "https://github.com/ingvanly/portfolio"
 export const SPONSORSHIP_URL = "https://github.com/sponsors/ingvanly"
 
 export const UTM_PARAMS = {
-  utm_source: "ingvanly.com",
+  utm_source: "ingvanly.dev",
 }

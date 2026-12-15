@@ -12,11 +12,11 @@ import packageJson from "../../package.json"
 import { BrandMark } from "./brand-mark"
 
 const OPENPANEL_URL =
-  "https://openpanel.dev?utm_source=ingvanly.com&utm_medium=referral&utm_campaign=footer"
+  "https://openpanel.dev?utm_source=ingvanly.dev&utm_medium=referral&utm_campaign=footer"
 
 // Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
 // would read `ingvanly.localhost` in dev.
-const SITE_TITLE = "ingvanly.com"
+const SITE_TITLE = "ingvanly.dev"
 
 const SITE_SUBTITLE = packageJson.description
 

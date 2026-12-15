@@ -17,14 +17,14 @@ export const USER: User = {
   address: "Siem Reap, Cambodia",
   phoneNumberB64: "Kzg1NTk2Nzc3NjU5OQ==", // E.164 format, base64 encoded (https://t.io.vn/base64-string-converter)
   emailB64: "aW5ndmFubHlkZXZAZ21haWwuY29t", // base64 encoded
-  website: "https://ingvanly.com",
+  website: "https://ingvanly.dev",
   jobTitle: "Full-stack Developer",
   jobs: [
     {
       title: "Full-stack Developer",
       // Leave empty to show the role without an employer.
       company: "",
-      website: "https://ingvanly.com",
+      website: "https://ingvanly.dev",
     },
   ],
   about: `- I’m a developer who cares about the small details that make a product feel right.

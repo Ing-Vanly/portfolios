@@ -1,4 +1,4 @@
-# AI agent guidelines for ingvanly.com
+# AI agent guidelines for ingvanly.dev
 
 Next.js 16 (App Router) portfolio, blog, and shadcn registry website.
 

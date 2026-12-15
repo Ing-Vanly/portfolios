@@ -5,7 +5,7 @@ import { getBlogPosts, getComponentDocs } from "@/features/doc/data/documents"
 const allComponents = getComponentDocs()
 const allPosts = getBlogPosts()
 
-const content = `# ingvanly.com
+const content = `# ingvanly.dev
 
 > A developer portfolio and shadcn registry by Ing Vanly.
 

@@ -181,7 +181,7 @@ write(
   </g>
   <text x="96" y="392" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#2b2118">Ing Vanly</text>
   <text x="96" y="464" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="34" fill="#6b5a45">Full-stack Developer</text>
-  <text x="96" y="548" font-family="ui-monospace, SFMono-Regular, monospace" font-size="24" fill="#8a7660">ingvanly.com</text>
+  <text x="96" y="548" font-family="ui-monospace, SFMono-Regular, monospace" font-size="24" fill="#8a7660">ingvanly.dev</text>
 </svg>
 `
 )
