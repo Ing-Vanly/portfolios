@@ -25,7 +25,8 @@ export const EXPERIENCES: Experience[] = [
 - Collaborated with team members to deliver technical solutions and project requirements.`,
         skills: [
           "Laravel",
-          "Express.js",
+          "React",
+          "Vue.js",
           "RESTful APIs",
           "MySQL",
           "Database Design",
