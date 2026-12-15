@@ -1,3 +1,4 @@
+import { Fraunces } from "next/font/google"
 import localFont from "next/font/local"
 import { GeistSans } from "geist/font/sans"
 import { GeistSerif } from "geist/font/serif"
@@ -5,6 +6,12 @@ import { GeistSerif } from "geist/font/serif"
 import { cn } from "@/lib/utils"
 
 const fontSans = GeistSans
+
+const fontHeading = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fraunces",
+})
 
 const fontSerif = GeistSerif
 
@@ -32,6 +39,7 @@ const fontChicagoKare = localFont({
 
 export const fontVariables = cn(
   fontSans.variable,
+  fontHeading.variable,
   fontMono.variable,
   fontSerif.variable,
   fontHandwritten.variable,

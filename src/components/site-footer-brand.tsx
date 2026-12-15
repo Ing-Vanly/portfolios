@@ -56,7 +56,7 @@ export function SiteFooterInteractiveLogotype() {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="flex w-full items-center justify-center">
+          <div className="mx-auto flex w-full max-w-5xl items-center justify-center">
             <svg
               className="container size-full"
               viewBox={`0 0 ${WORDMARK_WIDTH} ${WORDMARK_HEIGHT}`}
@@ -68,9 +68,9 @@ export function SiteFooterInteractiveLogotype() {
               <motion.linearGradient
                 id="logotype-gradient"
                 x1={gradientX1}
-                y1="0"
-                x2={WORDMARK_WIDTH}
-                y2={WORDMARK_HEIGHT}
+                y1="1"
+                x2={WORDMARK_WIDTH / 2}
+                y2={WORDMARK_HEIGHT + 1}
                 gradientUnits="userSpaceOnUse"
               >
                 <stop
@@ -139,7 +139,10 @@ function LogotypeWidthDimension() {
   }, [])
 
   return (
-    <Dimension ref={measureRef} className="relative container mx-auto h-8">
+    <Dimension
+      ref={measureRef}
+      className="relative mx-auto h-8 w-full max-w-5xl"
+    >
       <DimensionExtensionLine className="top-1 bottom-0 left-0" />
       <DimensionExtensionLine className="top-1 right-0 bottom-0" />
 

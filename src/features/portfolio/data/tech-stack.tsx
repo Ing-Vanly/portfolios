@@ -10,7 +10,7 @@ import {
 
 import type { TechStack } from "../types/tech-stack"
 
-export const TECH_STACK: TechStack[] = [
+const ALL_TECH_STACKS: TechStack[] = [
   {
     key: "typescript",
     title: "TypeScript",
@@ -411,3 +411,26 @@ export const TECH_STACK: TechStack[] = [
     categories: ["Design"],
   },
 ]
+
+const STACK_KEYS = new Set([
+  "typescript",
+  "js",
+  "react",
+  "nextjs",
+  "tailwindcss",
+  "shadcn-ui",
+  "nodejs",
+  "bun",
+  "postgresql",
+  "mongodb",
+  "redis",
+  "git",
+  "github",
+  "docker",
+  "nginx",
+  "vercel",
+])
+
+export const TECH_STACK: TechStack[] = ALL_TECH_STACKS.filter((item) =>
+  STACK_KEYS.has(item.key)
+)

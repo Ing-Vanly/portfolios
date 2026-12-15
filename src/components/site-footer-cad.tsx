@@ -9,21 +9,7 @@ import { USER } from "@/features/portfolio/data/user"
 // Imported here rather than through `@/config/site`, which client components
 // pull in, to keep the manifest out of client bundles.
 import packageJson from "../../package.json"
-// Precomputed by `pnpm registry:build`, so the count costs no registry import.
-import registryStats from "../../registry-stats.json"
 import { BrandMark } from "./brand-mark"
-
-const INSPIRED_BY = [
-  "Tailwind CSS",
-  "shadcn/ui",
-  "Vercel",
-  "Apple",
-  "Evil Charts",
-  "Devouring Details",
-  "Skiper UI",
-  "Making Software",
-  "shadcncraft",
-]
 
 const OPENPANEL_URL =
   "https://openpanel.dev?utm_source=ingvanly.com&utm_medium=referral&utm_campaign=footer"
@@ -79,8 +65,6 @@ export function SiteFooterCad() {
               <time dateTime={build.date}>{build.date}</time>
             </Field>
 
-            <Field label="Registry">{registryStats.total} items</Field>
-
             <Field label="Deployed on">
               <span className="font-sans" aria-hidden>
                 ▲
@@ -107,17 +91,6 @@ export function SiteFooterCad() {
                 rel="noopener"
               >
                 {LICENSE.name}
-              </a>
-            </Field>
-
-            <Field label="Typeface">
-              <a
-                className="link-underline"
-                href="https://vercel.com/font"
-                target="_blank"
-                rel="noopener"
-              >
-                Geist
               </a>
             </Field>
 
@@ -165,16 +138,6 @@ export function SiteFooterCad() {
                   </a>
                 </li>
               </ul>
-            </Field>
-
-            <Field className="col-span-2" label="Inspired by">
-              <ol className="-mx-4 grid grid-cols-2 gap-x-px gap-y-1">
-                {INSPIRED_BY.map((name) => (
-                  <li className="px-4" key={name}>
-                    {name}
-                  </li>
-                ))}
-              </ol>
             </Field>
 
             <Field label="Links">

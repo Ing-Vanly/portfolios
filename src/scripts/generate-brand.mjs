@@ -65,10 +65,33 @@ function write(file, content) {
 }
 
 // --- monogram -------------------------------------------------------------
-const monogram = layoutText("IV", 1, 2)
-const monogramPath = rectsToPath(monogram.rects, PX)
-const monogramW = monogram.width * PX
-const monogramH = 7 * PX
+// Chunky 5x4 pixel grid, matching the solid-block look of the original mark:
+// a full-height I, a one-cell gap, then a three-wide V.
+const MARK_CELL = 64
+const MARK_ROWS = [
+  [1, 1, 1, 0, 1, 0, 1],
+  [0, 1, 0, 0, 1, 0, 1],
+  [0, 1, 0, 0, 1, 0, 1],
+  [1, 1, 1, 0, 0, 1, 0],
+]
+const markRects = []
+MARK_ROWS.forEach((row, y) => {
+  let x = 0
+  while (x < row.length) {
+    if (!row[x]) {
+      x++
+      continue
+    }
+    let end = x
+    while (end < row.length && row[end]) end++
+    markRects.push({ x: x, y, w: end - x, h: 1 })
+    x = end
+  }
+})
+const monogram = { rects: markRects, width: 7 }
+const monogramPath = rectsToPath(monogram.rects, MARK_CELL)
+const monogramW = monogram.width * MARK_CELL
+const monogramH = 4 * MARK_CELL
 
 write(
   "src/components/brand-mark-paths.ts",

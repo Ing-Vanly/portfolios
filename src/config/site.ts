@@ -39,30 +39,18 @@ export const LICENSE = {
 }
 
 export const META_THEME_COLORS = {
-  light: "#ffffff",
-  dark: "#09090b",
+  light: "#faf5ea",
+  dark: "#191613",
 }
 
 export const MAIN_NAV: NavItem<Route>[] = [
   {
+    title: "Blog",
+    href: "/blog",
+  },
+  {
     title: "Components",
     href: "/components",
-  },
-  {
-    title: "Blocks",
-    href: "/blocks",
-  },
-  {
-    title: "Craft",
-    href: "/craft",
-  },
-  // {
-  //   title: "Blog",
-  //   href: "/blog",
-  // },
-  {
-    title: "Sponsors",
-    href: "/sponsors",
   },
 ]
 

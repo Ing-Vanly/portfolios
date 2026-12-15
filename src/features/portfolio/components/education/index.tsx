@@ -12,6 +12,8 @@ import { EducationItem } from "./education-item"
 const ID = "education"
 
 export function Education() {
+  if (EDUCATION.length === 0) return null
+
   return (
     <Panel id={ID}>
       <PanelHeader>

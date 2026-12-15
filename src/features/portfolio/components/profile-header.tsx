@@ -5,7 +5,6 @@ import { DiameterDimension } from "./diameter-dimension"
 import { HandwrittenArrow, HandwrittenNote } from "./handwritten-note"
 import { ProfileTaglines } from "./profile-taglines"
 import { PronounceMyName } from "./pronounce-my-name"
-import { VerifiedIcon } from "./verified-icon"
 
 export function ProfileHeader() {
   return (
@@ -57,11 +56,10 @@ export function ProfileHeader() {
       <div className="flex flex-col">
         <div className="z-1 mt-auto border-t border-line">
           <div className="flex -translate-x-px items-center gap-2 pl-4">
-            <h1 className="-translate-y-px text-3xl/none font-medium tracking-tight">
+            <h1 className="-translate-y-px font-heading text-4xl/none font-medium tracking-tight sm:text-5xl/none">
               {USER.displayName}
+              <span className="text-accent">.</span>
             </h1>
-
-            <VerifiedIcon className="size-4.5 select-none" aria-hidden />
 
             {USER.namePronunciationUrl && (
               <PronounceMyName

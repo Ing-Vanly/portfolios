@@ -21,6 +21,8 @@ const ID = "experience"
 const MAX = 3
 
 export function Experiences() {
+  if (EXPERIENCES.length === 0) return null
+
   return (
     <Panel id={ID}>
       <PanelHeader>
