@@ -1,5 +1,5 @@
 import { differenceInMonths, parse } from "date-fns"
-import { BriefcaseBusinessIcon } from "lucide-react"
+import { ArrowUpRightIcon, BriefcaseBusinessIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import {
@@ -14,6 +14,7 @@ import {
   CollapsibleChevronsUpDownIcon,
 } from "@/components/collapsible-animated"
 import { Markdown } from "@/components/markdown"
+import { TagMarquee } from "@/components/tag-marquee"
 import type { ExperiencePosition } from "@/features/portfolio/types/experiences"
 
 export function ExperiencePositionItem({
@@ -105,14 +106,30 @@ export function ExperiencePositionItem({
         )}
       </CollapsibleContent>
 
-      {Array.isArray(position.skills) && position.skills.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5 pt-3 pl-9">
-          {position.skills.map((skill, index) => (
-            <li key={index} className="flex">
-              <Tag>{skill}</Tag>
-            </li>
-          ))}
-        </ul>
+      {Array.isArray(position.skills) &&
+        position.skills.length > 0 &&
+        (position.skills.length >= 8 ? (
+          <TagMarquee items={position.skills} className="pt-3 pl-9" />
+        ) : (
+          <ul className="flex flex-wrap gap-1.5 pt-3 pl-9">
+            {position.skills.map((skill, index) => (
+              <li key={index} className="flex">
+                <Tag>{skill}</Tag>
+              </li>
+            ))}
+          </ul>
+        ))}
+
+      {position.certificateUrl && (
+        <a
+          className="mt-3 ml-9 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          href={position.certificateUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          View certificate
+          <ArrowUpRightIcon className="size-3.5" aria-hidden />
+        </a>
       )}
     </Collapsible>
   )

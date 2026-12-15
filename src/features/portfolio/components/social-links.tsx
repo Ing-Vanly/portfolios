@@ -55,7 +55,7 @@ export function SocialLinks() {
       </PanelContent>
 
       <HandwrittenNote className="-top-7 right-full mr-4 hidden w-20 flex-col items-end lg:flex">
-        <span className="-rotate-6">follow me</span>
+        <span className="-rotate-6">let&apos;s connect</span>
         <HandwrittenArrow className="size-7 translate-x-3 -scale-x-100 -rotate-6" />
       </HandwrittenNote>
     </Panel>

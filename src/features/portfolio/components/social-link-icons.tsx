@@ -1,4 +1,11 @@
-import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons"
+import {
+  FacebookIcon,
+  GitHubIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  TikTokIcon,
+  XIcon,
+} from "@/components/icons"
 import type { SocialName } from "@/features/portfolio/data/social-links"
 
 /**
@@ -10,6 +17,9 @@ export const SOCIAL_ICONS: Record<SocialName, React.JSX.Element> = {
   x: <XIcon />,
   github: <GitHubIcon />,
   linkedin: <LinkedInIcon />,
+  facebook: <FacebookIcon />,
+  instagram: <InstagramIcon />,
+  tiktok: <TikTokIcon />,
   // dailydotdev: <DailyDotDevIcon />,
   // discord: <DiscordIcon />,
   // youtube: <YouTubeIcon />,

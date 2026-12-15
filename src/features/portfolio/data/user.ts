@@ -27,10 +27,13 @@ export const USER: User = {
       website: "https://ingvanly.dev",
     },
   ],
-  about: `- I’m a developer who cares about the small details that make a product feel right.
-- I build web applications end to end, from the database to the last pixel.
-- I’m currently exploring design engineering and open source.
+  about: `- I’m a Full Stack Developer from Siem Reap, Cambodia.
+- I build web applications that are fast, dependable, and easy to use, covering everything from data and APIs to the interface.
+- I enjoy building reliable backend systems and clean, responsive interfaces.
+- I care about clean code, clear interfaces, and the details users notice.
+- I’m currently learning mobile development with Flutter and open source.
 `,
+  coverImage: "/images/cover.jpg",
   avatar: "/images/avatar-outline.svg",
   avatarOutline: "/images/avatar-outline.svg",
   avatarMonochrome: "/images/avatar-monochrome.svg",

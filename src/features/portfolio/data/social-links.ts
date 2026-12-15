@@ -14,14 +14,32 @@ export const SOCIAL = {
   },
   github: {
     title: "GitHub",
-    handle: "ingvanly",
-    href: "https://github.com/ingvanly",
+    handle: "Ing-Vanly",
+    href: "https://github.com/Ing-Vanly",
     sameAs: true,
   },
   linkedin: {
     title: "LinkedIn",
     handle: "ingvanly",
-    href: "https://linkedin.com/in/ingvanly",
+    href: "https://www.linkedin.com/in/ing-vanly-8802392b8/",
+    sameAs: true,
+  },
+  facebook: {
+    title: "Facebook",
+    handle: "ingvanly.dev",
+    href: "https://www.facebook.com/ingvanly.dev/",
+    sameAs: true,
+  },
+  instagram: {
+    title: "Instagram",
+    handle: "ingvanly.dev",
+    href: "https://www.instagram.com/ingvanly.dev/",
+    sameAs: true,
+  },
+  tiktok: {
+    title: "TikTok",
+    handle: "@ingvanly",
+    href: "https://www.tiktok.com/@ingvanly",
     sameAs: true,
   },
 } satisfies Record<string, SocialProfile>

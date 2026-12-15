@@ -1,6 +1,5 @@
 "use client"
 
-import { useCallback, useState } from "react"
 import {
   motion,
   useMotionValue,
@@ -14,11 +13,6 @@ import {
   WORDMARK_PATH,
   WORDMARK_WIDTH,
 } from "@/components/brand-wordmark-paths"
-import {
-  Dimension,
-  DimensionExtensionLine,
-  DimensionLine,
-} from "@/components/dimension"
 
 const VIEWBOX_WIDTH = WORDMARK_WIDTH
 
@@ -118,37 +112,6 @@ export function SiteFooterInteractiveLogotype() {
           aria-hidden
         />
       </div>
-
-      <LogotypeWidthDimension />
     </>
-  )
-}
-
-function LogotypeWidthDimension() {
-  const [width, setWidth] = useState(VIEWBOX_WIDTH)
-
-  const measureRef = useCallback((node: HTMLDivElement | null) => {
-    if (!node) return
-
-    const observer = new ResizeObserver(([entry]) => {
-      setWidth(Math.round(entry.borderBoxSize[0].inlineSize))
-    })
-    observer.observe(node)
-
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <Dimension
-      ref={measureRef}
-      className="relative mx-auto h-8 w-full max-w-5xl"
-    >
-      <DimensionExtensionLine className="top-1 bottom-0 left-0" />
-      <DimensionExtensionLine className="top-1 right-0 bottom-0" />
-
-      <DimensionLine className="absolute inset-x-0 bottom-0">
-        {width}
-      </DimensionLine>
-    </Dimension>
   )
 }

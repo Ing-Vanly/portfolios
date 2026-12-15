@@ -29,7 +29,7 @@ export const EXPERIENCES: Experience[] = [
           "Responsive Design",
           "SEO",
         ],
-        isExpanded: true,
+        isExpanded: false,
       },
     ],
     isCurrentEmployer: false,
@@ -43,15 +43,15 @@ export const EXPERIENCES: Experience[] = [
     locationType: "On-site",
     positions: [
       {
-        id: "junior-full-stack-developer",
-        title: "Junior Full Stack Developer",
+        id: "laravel-developer-supporter",
+        title: "Laravel Developer & Supporter",
         employmentPeriod: {
-          start: "03.2025",
-          end: "04.2026",
+          start: "02.2025",
+          end: "03.2026",
         },
         employmentType: "Full-time",
         description: `- Developed and maintained backend systems for business applications.
-- Designed and implemented RESTful APIs using Laravel and Express.js.
+- Designed and implemented RESTful APIs using Laravel.
 - Designed and optimized database schemas and queries for efficient data management.
 - Applied clean code principles and scalable architecture practices.
 - Provided system maintenance, troubleshooting, and technical support.
@@ -66,7 +66,8 @@ export const EXPERIENCES: Experience[] = [
           "System Maintenance",
           "Technical Support",
         ],
-        isExpanded: true,
+        certificateUrl: "/certificates/certificate-eot.png",
+        isExpanded: false,
       },
       {
         id: "backend-developer-intern",

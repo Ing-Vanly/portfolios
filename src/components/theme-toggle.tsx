@@ -27,13 +27,33 @@ export function ThemeToggle() {
   const switchTheme = () => {
     const next = resolvedTheme === "dark" ? "light" : "dark"
 
-    click()
-    setTheme(next === systemTheme ? "system" : next)
-    setMetaColor(
-      resolvedTheme === "dark"
-        ? META_THEME_COLORS.light
-        : META_THEME_COLORS.dark
-    )
+    const apply = () => {
+      click()
+      setTheme(next === systemTheme ? "system" : next)
+      setMetaColor(
+        resolvedTheme === "dark"
+          ? META_THEME_COLORS.light
+          : META_THEME_COLORS.dark
+      )
+    }
+
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      apply()
+      return
+    }
+
+    const reverse = resolvedTheme === "dark"
+    document.documentElement.dataset.themeTransition = reverse
+      ? "back"
+      : "forward"
+
+    const transition = document.startViewTransition(apply)
+    void transition.finished.finally(() => {
+      delete document.documentElement.dataset.themeTransition
+    })
   }
 
   useHotkeys("d", () => switchTheme())

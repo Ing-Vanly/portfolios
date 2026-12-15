@@ -30,6 +30,8 @@ export type User = {
   }[]
   /** Rich about section; supports Markdown */
   about: string
+  /** Public URL to cover image (wide profile banner) */
+  coverImage: string
   /** Public URL to avatar image */
   avatar: string
   avatarOutline: string

@@ -5,7 +5,7 @@ function HandwrittenNote({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="handwritten-note"
       className={cn(
-        "pointer-events-none absolute font-handwritten text-base/none tracking-tighter text-blue-900 select-none dark:text-muted-foreground",
+        "pointer-events-none absolute font-handwritten text-base/none tracking-tighter text-amber-800 select-none dark:text-amber-300/80",
         className
       )}
       {...props}
@@ -21,7 +21,7 @@ function HandwrittenArrow({
   return (
     <svg
       className={cn(
-        "size-8 shrink-0 text-blue-900 dark:text-muted-foreground",
+        "size-8 shrink-0 text-amber-800 dark:text-amber-300/80",
         className
       )}
       viewBox="0 0 40 40"

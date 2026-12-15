@@ -5,11 +5,15 @@ export type Education = {
   schoolWebsite?: string
   /** Campus name shown under the school title. */
   campus?: string
+  /** Optional URL (external or /public path) to a certificate or transcript. */
+  certificateUrl?: string
+  /** Show a "Graduated" marker next to the end date. */
+  graduated?: boolean
   /** School logo image URL or path under /public. */
   schoolLogo?: string
   degree?: string
   fieldOfStudy?: string
-  period: {
+  period?: {
     start: string
     end?: string
   }

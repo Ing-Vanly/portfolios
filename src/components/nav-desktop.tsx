@@ -8,7 +8,6 @@ import type { NavItem as NavItemType } from "@/types/nav"
 import {
   Marquee,
   MarqueeContent,
-  MarqueeFade,
   MarqueeItem,
 } from "@/components/kibo-ui/marquee"
 import { NavItem } from "@/components/nav"
@@ -72,10 +71,7 @@ export function NavDesktop({ items }: { items: NavItemType<Route>[] }) {
       aria-label="Primary"
       className="relative mx-auto hidden max-w-md min-w-0 flex-1 md:block"
     >
-      <Marquee>
-        <MarqueeFade side="left" className="w-8" />
-        <MarqueeFade side="right" className="w-8" />
-
+      <Marquee className="mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         <MarqueeContent speed={30}>
           {items.map(({ title, href }) => {
             const isActive =

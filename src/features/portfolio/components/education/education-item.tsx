@@ -1,6 +1,6 @@
 import Image from "next/image"
 import { addQueryParams } from "@/utils/url"
-import { GraduationCapIcon } from "lucide-react"
+import { ArrowUpRightIcon, GraduationCapIcon } from "lucide-react"
 
 import { UTM_PARAMS } from "@/config/site"
 import { cn } from "@/lib/utils"
@@ -20,7 +20,8 @@ import { TagMarquee } from "@/components/tag-marquee"
 import type { Education } from "@/features/portfolio/types/education"
 
 export function EducationItem({ item }: { item: Education }) {
-  const { start, end } = item.period
+  const start = item.period?.start
+  const end = item.period?.end
   const isOngoing = !end
 
   return (
@@ -89,22 +90,31 @@ export function EducationItem({ item }: { item: Education }) {
           </div>
 
           <dl className="flex flex-wrap items-center gap-x-2 pl-9 text-sm text-muted-foreground">
-            <div>
-              <dt className="sr-only">Study period</dt>
-              <dd className="flex items-center gap-0.5 tabular-nums">
-                <span>{start}</span>
-                <span className="font-mono">—</span>
-                {isOngoing ? <span>Present</span> : <span>{end}</span>}
-              </dd>
-            </div>
+            {start && (
+              <div>
+                <dt className="sr-only">Study period</dt>
+                <dd className="flex items-center gap-0.5 tabular-nums">
+                  <span>{start}</span>
+                  <span className="font-mono">—</span>
+                  {isOngoing ? <span>Present</span> : <span>{end}</span>}
+                  {item.graduated && (
+                    <span className="ml-1.5 text-muted-foreground">
+                      · Graduated
+                    </span>
+                  )}
+                </dd>
+              </div>
+            )}
 
             {item.degree && (
               <>
-                <Separator
-                  className="data-vertical:h-4 data-vertical:self-center"
-                  orientation="vertical"
-                  aria-hidden
-                />
+                {start && (
+                  <Separator
+                    className="data-vertical:h-4 data-vertical:self-center"
+                    orientation="vertical"
+                    aria-hidden
+                  />
+                )}
 
                 <div>
                   <dt className="sr-only">Degree</dt>
@@ -152,6 +162,18 @@ export function EducationItem({ item }: { item: Education }) {
             </ul>
           ))}
       </Collapsible>
+
+      {item.certificateUrl && (
+        <a
+          className="mt-3 ml-9 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+          href={item.certificateUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          View certificate
+          <ArrowUpRightIcon className="size-3.5" aria-hidden />
+        </a>
+      )}
     </div>
   )
 }

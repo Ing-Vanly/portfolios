@@ -797,3 +797,38 @@
     scroll-behavior: smooth;
   }
 }
+
+/* Theme toggle view transition — polygon gradient */
+::view-transition-group(root) {
+  animation-timing-function: var(--expo-out);
+}
+
+::view-transition-new(root) {
+  mask: url("data:image/svg+xml,<svg width='40' height='40' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M0 0H40L0 40V0Z' fill='url(%23paint0_linear_16_14)'/><defs><linearGradient id='paint0_linear_16_14' x1='0' y1='0' x2='20.5' y2='20.5' gradientUnits='userSpaceOnUse'><stop stop-color='current'/><stop offset='0.84506' stop-color='current' stop-opacity='0.99'/><stop offset='0.9506' stop-color='current' stop-opacity='0'/><stop offset='1' stop-color='current' stop-opacity='0'/></linearGradient></defs></svg>")
+    top left / 0 no-repeat;
+  mask-origin: top left;
+  animation: theme-toggle-reveal 1.2s;
+  animation-fill-mode: both;
+}
+
+html[data-theme-transition="back"]::view-transition-new(root) {
+  mask: url("data:image/svg+xml,<svg width='40' height='40' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M40 0H0L40 40V0Z' fill='url(%23paint0_linear_16_14)'/><defs><linearGradient id='paint0_linear_16_14' x1='40' y1='0' x2='19.5' y2='20.5' gradientUnits='userSpaceOnUse'><stop stop-color='current'/><stop offset='0.84506' stop-color='current' stop-opacity='0.99'/><stop offset='0.9506' stop-color='current' stop-opacity='0'/><stop offset='1' stop-color='current' stop-opacity='0'/></linearGradient></defs></svg>")
+    top right / 0 no-repeat;
+  mask-origin: top right;
+  animation: theme-toggle-reveal 1.2s;
+  animation-fill-mode: both;
+}
+
+::view-transition-old(root),
+.dark::view-transition-old(root) {
+  animation: theme-toggle-reveal 1.2s;
+  animation-fill-mode: both;
+  z-index: -1;
+  transform-origin: top left;
+}
+
+@keyframes theme-toggle-reveal {
+  to {
+    mask-size: 200vmax;
+  }
+}

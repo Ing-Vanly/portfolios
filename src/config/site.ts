@@ -84,8 +84,8 @@ export const MOBILE_NAV: NavItem<Route>[] = [
 
 export const X_HANDLE = SOCIAL.x.handle
 export const GITHUB_USERNAME = SOCIAL.github.handle
-export const SOURCE_CODE_GITHUB_REPO = "ingvanly/portfolio"
-export const SOURCE_CODE_GITHUB_URL = "https://github.com/ingvanly/portfolio"
+export const SOURCE_CODE_GITHUB_REPO = "Ing-Vanly/portfolios"
+export const SOURCE_CODE_GITHUB_URL = "https://github.com/Ing-Vanly/portfolios"
 
 export const SPONSORSHIP_URL = "https://github.com/sponsors/ingvanly"
 

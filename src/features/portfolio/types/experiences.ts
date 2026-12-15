@@ -15,6 +15,8 @@ export type ExperiencePosition = {
   employmentType?: string
   /** Optional display override for the computed duration (e.g. "1m"). */
   durationLabel?: string
+  /** Optional URL (external or /public path) to a certificate. */
+  certificateUrl?: string
   description?: string
   /** UI icon to represent the role type. */
   icon?: React.ReactElement
