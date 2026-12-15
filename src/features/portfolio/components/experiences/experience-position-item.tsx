@@ -8,20 +8,18 @@ import {
 } from "@/components/ui/collapsible"
 import { IconTile } from "@/components/ui/icon-tile"
 import { Separator } from "@/components/ui/separator"
+import { Tag } from "@/components/ui/tag"
 import {
   Collapsible,
   CollapsibleChevronsUpDownIcon,
 } from "@/components/collapsible-animated"
 import { Markdown } from "@/components/markdown"
-import { TagMarquee } from "@/components/tag-marquee"
 import type { ExperiencePosition } from "@/features/portfolio/types/experiences"
 
 export function ExperiencePositionItem({
   position,
-  direction = "left",
 }: {
   position: ExperiencePosition
-  direction?: "left" | "right"
 }) {
   const { start, end } = position.employmentPeriod
   const duration = position.durationLabel ?? formatDuration(start, end)
@@ -108,11 +106,13 @@ export function ExperiencePositionItem({
       </CollapsibleContent>
 
       {Array.isArray(position.skills) && position.skills.length > 0 && (
-        <TagMarquee
-          items={position.skills}
-          direction={direction}
-          className="pt-3 pl-9"
-        />
+        <ul className="flex flex-wrap gap-1.5 pt-3 pl-9">
+          {position.skills.map((skill, index) => (
+            <li key={index} className="flex">
+              <Tag>{skill}</Tag>
+            </li>
+          ))}
+        </ul>
       )}
     </Collapsible>
   )

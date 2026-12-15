@@ -34,12 +34,7 @@ export function Projects() {
         <CollapsibleList
           items={PROJECTS}
           max={4}
-          renderItem={(item, index) => (
-            <ProjectItem
-              project={item}
-              direction={index % 2 === 0 ? "left" : "right"}
-            />
-          )}
+          renderItem={(item) => <ProjectItem project={item} />}
         />
       )}
     </Panel>

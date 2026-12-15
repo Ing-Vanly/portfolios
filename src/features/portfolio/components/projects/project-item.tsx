@@ -7,6 +7,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 import { IconTile } from "@/components/ui/icon-tile"
+import { Tag } from "@/components/ui/tag"
 import {
   Tooltip,
   TooltipContent,
@@ -17,18 +18,15 @@ import {
   CollapsibleChevronsUpDownIcon,
 } from "@/components/collapsible-animated"
 import { Markdown } from "@/components/markdown"
-import { TagMarquee } from "@/components/tag-marquee"
 
 import type { Project } from "../../types/projects"
 
 export function ProjectItem({
   className,
   project,
-  direction = "left",
 }: {
   className?: string
   project: Project
-  direction?: "left" | "right"
 }) {
   const { start, end } = project.period
   const isOngoing = !end
@@ -106,7 +104,15 @@ export function ProjectItem({
             </div>
           )}
 
-          {project.skills.length > 0 && <TagMarquee items={project.skills} />}
+          {project.skills.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5">
+              {project.skills.map((skill, index) => (
+                <li key={index} className="flex">
+                  <Tag>{skill}</Tag>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </CollapsibleContent>
     </Collapsible>

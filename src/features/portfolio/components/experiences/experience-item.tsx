@@ -2,6 +2,7 @@ import Image from "next/image"
 import { addQueryParams } from "@/utils/url"
 
 import { UTM_PARAMS } from "@/config/site"
+import { cn } from "@/lib/utils"
 
 import type { Experience } from "../../types/experiences"
 import { ExperiencePositionItem } from "./experience-position-item"
@@ -13,7 +14,14 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
       className="group/experience screen-line-bottom scroll-mt-14 space-y-4 py-4"
     >
       <div className="flex items-start gap-3 sm:items-center">
-        <div className="flex size-6 shrink-0 items-center justify-center select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg:not([class*='size-'])]:size-5">
+        <div
+          className={cn(
+            "flex shrink-0 items-center justify-center select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg:not([class*='size-'])]:size-5",
+            experience.id === "begood"
+              ? "size-7 rounded-md p-0.5 transition-colors duration-300 group-hover/experience:bg-white"
+              : "size-6"
+          )}
+        >
           {experience.companyLogo ? (
             <Image
               src={experience.companyLogo}
@@ -74,12 +82,8 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
       </div>
 
       <div className="relative space-y-4 before:absolute before:left-3 before:h-full before:w-px before:bg-border">
-        {experience.positions.map((position, index) => (
-          <ExperiencePositionItem
-            key={position.id}
-            position={position}
-            direction={index % 2 === 0 ? "right" : "left"}
-          />
+        {experience.positions.map((position) => (
+          <ExperiencePositionItem key={position.id} position={position} />
         ))}
       </div>
     </div>

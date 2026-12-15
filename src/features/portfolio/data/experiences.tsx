@@ -5,7 +5,7 @@ export const EXPERIENCES: Experience[] = [
     id: "begood",
     companyName: "BeGoodConsultancy",
     companyWebsite: "https://begoodconsultancy.com/",
-    companyLogo: "/images/companies/begood-favicon.png",
+    companyLogo: "/images/companies/begood.png",
     location: "Siem Reap, Cambodia",
     locationType: "On-site",
     positions: [
@@ -22,7 +22,7 @@ export const EXPERIENCES: Experience[] = [
 - Build responsive, user-friendly pages and manage content updates.
 - Optimize website performance, responsiveness, and on-page SEO.
 - Troubleshoot and resolve bugs, content issues, and production fixes.
-- Work on the company website ([begoodconsultancy.com](https://begoodconsultancy.com/)) and [siemreaplife.com](https://siemreaplife.com/).`,
+- Work on the company website [begoodconsultancy.com](https://begoodconsultancy.com/) and [siemreaplife.com](https://siemreaplife.com/).`,
         skills: [
           "WordPress",
           "Front-End Development",

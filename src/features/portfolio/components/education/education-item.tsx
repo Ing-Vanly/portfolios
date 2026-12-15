@@ -1,5 +1,8 @@
-import { GraduationCapIcon, InfinityIcon } from "lucide-react"
+import Image from "next/image"
+import { addQueryParams } from "@/utils/url"
+import { GraduationCapIcon } from "lucide-react"
 
+import { UTM_PARAMS } from "@/config/site"
 import { cn } from "@/lib/utils"
 import {
   CollapsibleContent,
@@ -7,6 +10,7 @@ import {
 } from "@/components/ui/collapsible"
 import { IconTile } from "@/components/ui/icon-tile"
 import { Separator } from "@/components/ui/separator"
+import { Tag } from "@/components/ui/tag"
 import {
   Collapsible,
   CollapsibleChevronsUpDownIcon,
@@ -15,13 +19,7 @@ import { Markdown } from "@/components/markdown"
 import { TagMarquee } from "@/components/tag-marquee"
 import type { Education } from "@/features/portfolio/types/education"
 
-export function EducationItem({
-  item,
-  direction = "left",
-}: {
-  item: Education
-  direction?: "left" | "right"
-}) {
+export function EducationItem({ item }: { item: Education }) {
   const { start, end } = item.period
   const isOngoing = !end
 
@@ -44,11 +42,46 @@ export function EducationItem({
           )}
         >
           <div className="relative z-1 mb-1 flex items-start gap-3 text-base">
-            <IconTile>
-              <GraduationCapIcon />
-            </IconTile>
+            {item.schoolLogo ? (
+              <div className="flex size-6 shrink-0 items-center justify-center">
+                <Image
+                  src={item.schoolLogo}
+                  alt={`${item.school} logo`}
+                  width={24}
+                  height={24}
+                  quality={100}
+                  className="size-6 object-contain grayscale transition-[filter] duration-300 ease-[cubic-bezier(0.42,0,0.58,1)] group-hover/education-item:grayscale-0"
+                  unoptimized
+                  aria-hidden
+                />
+              </div>
+            ) : (
+              <IconTile>
+                <GraduationCapIcon />
+              </IconTile>
+            )}
 
-            <h3 className="flex-1 font-medium text-balance">{item.school}</h3>
+            <div className="flex-1">
+              <h3 className="font-medium text-balance">
+                {item.schoolWebsite ? (
+                  <a
+                    className="link"
+                    href={addQueryParams(item.schoolWebsite, UTM_PARAMS)}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {item.school}
+                  </a>
+                ) : (
+                  item.school
+                )}
+              </h3>
+              {item.campus && (
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  {item.campus}
+                </p>
+              )}
+            </div>
 
             <div className="shrink-0 text-muted-foreground group-data-disabled:hidden [&_svg]:h-lh [&_svg]:w-4">
               <CollapsibleChevronsUpDownIcon duration={0.15} />
@@ -61,15 +94,7 @@ export function EducationItem({
               <dd className="flex items-center gap-0.5 tabular-nums">
                 <span>{start}</span>
                 <span className="font-mono">—</span>
-                {isOngoing ? (
-                  <InfinityIcon
-                    className="size-4.5 translate-y-[0.5px]"
-                    aria-label="Present"
-                    strokeWidth={1.5}
-                  />
-                ) : (
-                  <span>{end}</span>
-                )}
+                {isOngoing ? <span>Present</span> : <span>{end}</span>}
               </dd>
             </div>
 
@@ -113,13 +138,19 @@ export function EducationItem({
           )}
         </CollapsibleContent>
 
-        {Array.isArray(item.skills) && item.skills.length > 0 && (
-          <TagMarquee
-            items={item.skills}
-            direction={direction}
-            className="pt-3 pl-9"
-          />
-        )}
+        {Array.isArray(item.skills) &&
+          item.skills.length > 0 &&
+          (item.skills.length > 8 ? (
+            <TagMarquee items={item.skills} className="pt-3 pl-9" />
+          ) : (
+            <ul className="flex flex-wrap gap-1.5 pt-3 pl-9">
+              {item.skills.map((skill, index) => (
+                <li key={index} className="flex">
+                  <Tag>{skill}</Tag>
+                </li>
+              ))}
+            </ul>
+          ))}
       </Collapsible>
     </div>
   )
