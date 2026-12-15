@@ -32,7 +32,7 @@ export function EducationItem({ item }: { item: Education }) {
         <CollapsibleTrigger
           className={cn(
             "group block w-full text-left",
-            "relative before:absolute before:-top-1 before:-right-1 before:-bottom-1.5 before:left-7 before:-z-1 before:transition-[background-color] before:ease-out hover:before:bg-accent-muted",
+            "relative isolate before:absolute before:-top-1 before:-right-1 before:-bottom-1.5 before:left-7 before:-z-1 before:rounded-md before:transition-[background-color] before:duration-200 before:ease-out hover:before:bg-accent/15",
             "outline-none focus-visible:before:inset-ring-2 focus-visible:before:inset-ring-ring/50",
             "data-disabled:before:content-none"
           )}

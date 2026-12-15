@@ -8,6 +8,7 @@ import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl, cn } from "@/lib/utils"
 import { FloatingCarbonAds } from "@/components/floating-carbon-ads"
 import { Blog } from "@/features/portfolio/components/blog"
+import { Education } from "@/features/portfolio/components/education"
 import { Experiences } from "@/features/portfolio/components/experiences"
 import { FrameWidthDimension } from "@/features/portfolio/components/frame-width-dimension"
 import { Hello } from "@/features/portfolio/components/hello"
@@ -56,6 +57,7 @@ export default function HomePage() {
 
           <Hello />
           <Experiences />
+          <Education />
           <Projects />
           <TechStack />
           <Separator />

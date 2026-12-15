@@ -2,47 +2,65 @@ import type { Project } from "../types/projects"
 
 export const PROJECTS: Project[] = [
   {
-    id: "khmermart",
-    title: "KhmerMart",
+    id: "ebook-cambodia",
+    title: "Ebook Cambodia",
     period: {
       start: "2025",
     },
-    link: "https://github.com/Ing-Vanly/khmermart",
-    skills: ["JavaScript", "Web App"],
-    description: "Online store web application.",
-    isExpanded: false,
+    link: "",
+    skills: ["Laravel", "RESTful API", "MySQL"],
+    description: `Company project — an audiobook platform serving 50,000+ active users.
+- Developed RESTful APIs for audiobook content and subscription features for mobile applications.
+- Integrated a secure payment gateway (ABA Bank) for subscription processing.
+- Implemented authentication and role-based access control for data security and user privacy.
+- Optimized database queries and backend performance, improving API response time and system scalability.
+- Performed debugging, testing, and production maintenance to ensure system reliability.`,
+    isExpanded: true,
   },
   {
-    id: "logistics",
-    title: "Logistics Management",
+    id: "speed-logistic",
+    title: "Speed Logistic Transportation System",
     period: {
       start: "2025",
     },
-    link: "https://github.com/Ing-Vanly/logistics",
-    skills: ["Laravel", "Blade", "PHP", "MySQL"],
-    description: "Logistics management system built with Laravel Blade.",
+    link: "",
+    skills: ["Laravel", "RESTful API", "MySQL"],
+    description: `Company project — a logistics transportation management system.
+- Developed backend APIs for shipment tracking, order processing, and delivery management.
+- Designed and optimized database structures to support transportation workflows.
+- Implemented secure authentication and role-based permission controls for staff and admin users.
+- Supported real-time shipment updates, reporting, and workflow automation.
+- Assisted in system testing, debugging, and performance optimization.`,
     isExpanded: false,
   },
   {
-    id: "store-dashboard",
-    title: "Store Dashboard",
+    id: "internal-systems",
+    title: "Internal Systems — Maintenance & Support",
     period: {
       start: "2025",
     },
-    link: "https://github.com/Ing-Vanly/dashboard",
-    skills: ["Vue.js", "JavaScript", "Dashboard"],
-    description: "Admin dashboard interface built with Vue.",
+    link: "",
+    skills: ["Laravel", "PHP", "MySQL"],
+    description: `- Maintained and supported multiple internal company systems used by staff and departments.
+- Diagnosed and resolved bugs while enhancing existing system functionalities.
+- Provided technical support for production environments, ensuring minimal downtime.
+- Contributed to process documentation and knowledge sharing for internal development practices.`,
     isExpanded: false,
   },
   {
-    id: "portfolio-astro",
-    title: "Portfolio",
+    id: "rent-mee",
+    title: "Rent Mee — 2nd Place Winner",
     period: {
-      start: "2024",
+      start: "2025",
     },
-    link: "https://github.com/Ing-Vanly/Portfolio",
-    skills: ["Astro", "TypeScript", "Tailwind CSS"],
-    description: "Personal portfolio site built with Astro.",
+    link: "",
+    skills: ["Laravel", "Vue.js", "RESTful API", "MySQL"],
+    description: `Techo Startup Center Competition — 2nd Place Winner.
+- Developed a property and tenant management platform using Laravel, Vue.js, and MySQL.
+- Built RESTful APIs for tenant management, billing, payment tracking, and property operations.
+- Integrated ABA PayWay and Bakong payment gateways for secure online payments.
+- Implemented authentication and role-based access control for different user roles.
+- Designed responsive user interfaces and optimized backend performance.`,
     isExpanded: false,
   },
 ]
