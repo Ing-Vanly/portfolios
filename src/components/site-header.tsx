@@ -52,8 +52,6 @@ export function SiteHeader() {
           </Link>
         </BrandContextMenu>
 
-        <div className="flex-1" />
-
         <NavDesktop items={MAIN_NAV} />
 
         <div className="ml-1 flex items-center gap-1">

@@ -4,12 +4,18 @@ import { useEffect, useState } from "react"
 import type { Route } from "next"
 import { usePathname } from "next/navigation"
 
-import type { NavItem } from "@/types/nav"
-import { Nav } from "@/components/nav"
+import type { NavItem as NavItemType } from "@/types/nav"
+import {
+  Marquee,
+  MarqueeContent,
+  MarqueeFade,
+  MarqueeItem,
+} from "@/components/kibo-ui/marquee"
+import { NavItem } from "@/components/nav"
 
 type SectionLink = { href: Route; id: string }
 
-export function NavDesktop({ items }: { items: NavItem<Route>[] }) {
+export function NavDesktop({ items }: { items: NavItemType<Route>[] }) {
   const pathname = usePathname()
   const [homeSection, setHomeSection] = useState<Route | null>(null)
 
@@ -61,5 +67,33 @@ export function NavDesktop({ items }: { items: NavItem<Route>[] }) {
 
   const activeId = pathname === "/" ? (homeSection ?? "/") : pathname
 
-  return <Nav className="max-md:hidden" items={items} activeId={activeId} />
+  return (
+    <div className="relative mx-auto hidden max-w-md min-w-0 flex-1 md:block">
+      <Marquee>
+        <MarqueeFade side="left" className="w-8" />
+        <MarqueeFade side="right" className="w-8" />
+
+        <MarqueeContent speed={30}>
+          {items.map(({ title, href }) => {
+            const isActive =
+              activeId === href ||
+              (href === "/"
+                ? ["/", "/index"].includes(activeId || "")
+                : activeId?.startsWith(href))
+
+            return (
+              <MarqueeItem key={href}>
+                <NavItem
+                  href={href}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {title}
+                </NavItem>
+              </MarqueeItem>
+            )
+          })}
+        </MarqueeContent>
+      </Marquee>
+    </div>
+  )
 }
