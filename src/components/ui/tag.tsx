@@ -7,7 +7,7 @@ function Tag({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="tag"
       className={cn(
-        "inline-flex items-center border bg-zinc-50 px-1.5 py-0.5 font-mono text-xs text-muted-foreground dark:bg-zinc-900",
+        "inline-flex items-center rounded-sm border border-accent/30 bg-accent/15 px-1.5 py-0.5 font-mono text-xs text-foreground/80 dark:border-accent/25 dark:bg-accent/10",
         "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
         className
       )}
