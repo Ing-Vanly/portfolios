@@ -68,7 +68,10 @@ export function NavDesktop({ items }: { items: NavItemType<Route>[] }) {
   const activeId = pathname === "/" ? (homeSection ?? "/") : pathname
 
   return (
-    <div className="relative mx-auto hidden max-w-md min-w-0 flex-1 md:block">
+    <nav
+      aria-label="Primary"
+      className="relative mx-auto hidden max-w-md min-w-0 flex-1 md:block"
+    >
       <Marquee>
         <MarqueeFade side="left" className="w-8" />
         <MarqueeFade side="right" className="w-8" />
@@ -94,6 +97,6 @@ export function NavDesktop({ items }: { items: NavItemType<Route>[] }) {
           })}
         </MarqueeContent>
       </Marquee>
-    </div>
+    </nav>
   )
 }

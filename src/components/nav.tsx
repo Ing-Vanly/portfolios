@@ -50,8 +50,11 @@ export function NavItem({
   return (
     <Link
       className={cn(
-        "relative rounded-full px-3 py-1.5 text-sm font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground",
-        "after:absolute after:inset-x-3 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
+        "relative isolate rounded-full px-3 py-1.5 text-sm font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground",
+        // Hover: amber marker swipe behind the label.
+        "before:absolute before:inset-x-2 before:inset-y-1.5 before:-z-10 before:origin-left before:scale-x-0 before:-skew-x-6 before:rounded-[2px] before:bg-accent/35 before:transition-transform before:duration-300 hover:before:scale-x-100 aria-[current=page]:before:scale-x-100 aria-[current=page]:before:bg-accent/45",
+        // Active: three amber pixel blocks.
+        "after:absolute after:bottom-0 after:left-1/2 after:size-[3px] after:translate-x-[-7px] after:scale-0 after:bg-accent after:opacity-0 after:shadow-[5px_0_0_0_var(--accent),10px_0_0_0_var(--accent)] after:transition-all after:duration-300 aria-[current=page]:after:scale-100 aria-[current=page]:after:opacity-100",
         className
       )}
       {...props}
