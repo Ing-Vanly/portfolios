@@ -15,6 +15,7 @@ import { metalClickSound } from "@/lib/soundcn/metal-click"
 import { useSound } from "@/hooks/soundcn/use-sound"
 
 import {
+  ISO_FRONTS,
   ISO_HEIGHT,
   ISO_SIDES,
   ISO_TOPS,
@@ -86,7 +87,7 @@ export function BrandMarkIsometric() {
   return (
     <motion.svg
       ref={ref}
-      className="h-auto w-full touch-manipulation overflow-visible [--face:color-mix(in_oklab,var(--foreground)_4%,var(--background))] [--pattern:color-mix(in_oklab,var(--foreground)_12%,var(--background))] [--side:color-mix(in_oklab,var(--foreground)_9%,var(--background))] [--stroke:color-mix(in_oklab,var(--foreground)_16%,var(--background))]"
+      className="h-auto w-full touch-manipulation overflow-visible [--face:color-mix(in_oklab,var(--foreground)_4%,var(--background))] [--front:color-mix(in_oklab,var(--foreground)_13%,var(--background))] [--pattern:color-mix(in_oklab,var(--foreground)_12%,var(--background))] [--side:color-mix(in_oklab,var(--foreground)_8%,var(--background))] [--stroke:color-mix(in_oklab,var(--foreground)_16%,var(--background))]"
       viewBox={`0 0 ${ISO_WIDTH} ${ISO_HEIGHT}`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -139,6 +140,12 @@ export function BrandMarkIsometric() {
         transition={transition}
       >
         <g transform={ISO_TRANSFORM}>
+          <path
+            d={ISO_FRONTS}
+            fill="var(--front)"
+            stroke="var(--stroke)"
+            strokeWidth="1"
+          />
           <path
             d={ISO_SIDES}
             fill="var(--side)"

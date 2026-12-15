@@ -9,7 +9,7 @@ import { PronounceMyName } from "./pronounce-my-name"
 export function ProfileHeader() {
   return (
     <div className="screen-line-top screen-line-bottom grid grid-cols-[auto_1fr] grid-rows-[1fr_auto] overflow-y-clip border-x border-x-line after:z-1">
-      <figure className="relative col-span-2 p-2 sm:col-span-1 sm:col-start-2 sm:p-4">
+      <figure className="relative col-span-2 flex items-center justify-center p-2 sm:col-span-1 sm:col-start-2 sm:p-3">
         <BrandMarkIsometric />
 
         {/* w-36 needs ~1088px before the gutter can hold it without clipping,

@@ -186,13 +186,19 @@ write(
 `
 )
 
-// --- isometric mark -------------------------------------------------------
-// Extruded version of the monogram: every filled cell becomes a small solid.
-const COS30 = Math.cos(Math.PI / 6)
-const DEPTH = 34
+// --- extruded mark --------------------------------------------------------
+// Classic 30-degree isometric blocks. Reading direction (I then V) goes
+// up-right, and the extrusion drops straight down.
+const ISO_CELL = 56
+const ISO_DEPTH = 46
+const ISO_COS = Math.cos(Math.PI / 6)
+const ISO_PAD = 20
 
 function isoPoint(u, v) {
-  return { x: (u - v) * PX * COS30, y: (u + v) * PX * 0.5 }
+  return {
+    x: (u - v) * ISO_CELL * ISO_COS,
+    y: -(u + v) * ISO_CELL * 0.5,
+  }
 }
 
 function solidFor(cell, filled) {
@@ -204,19 +210,26 @@ function solidFor(cell, filled) {
 
   const top = `M${p00.x} ${p00.y}L${p10.x} ${p10.y}L${p11.x} ${p11.y}L${p01.x} ${p01.y}Z`
 
-  const faces = []
+  const fronts = []
+  const sides = []
   if (!filled.has(`${u + 1},${v}`)) {
-    faces.push(
-      `M${p10.x} ${p10.y}L${p11.x} ${p11.y}L${p11.x} ${p11.y + DEPTH}L${p10.x} ${p10.y + DEPTH}Z`
+    fronts.push(
+      `M${p10.x} ${p10.y}L${p11.x} ${p11.y}L${p11.x} ${p11.y + ISO_DEPTH}L${p10.x} ${p10.y + ISO_DEPTH}Z`
     )
   }
   if (!filled.has(`${u},${v + 1}`)) {
-    faces.push(
-      `M${p01.x} ${p01.y}L${p11.x} ${p11.y}L${p11.x} ${p11.y + DEPTH}L${p01.x} ${p01.y + DEPTH}Z`
+    sides.push(
+      `M${p01.x} ${p01.y}L${p11.x} ${p11.y}L${p11.x} ${p11.y + ISO_DEPTH}L${p01.x} ${p01.y + ISO_DEPTH}Z`
     )
   }
 
-  return { top, sides: faces.join(""), key: u + v }
+  return {
+    top,
+    fronts: fronts.join(""),
+    sides: sides.join(""),
+    key: u + v,
+    u,
+  }
 }
 
 const cells = []
@@ -228,29 +241,27 @@ for (const rect of monogram.rects) {
   }
 }
 const filled = new Set(cells.map((c) => `${c.x},${c.y}`))
+// Painter's order: farthest blocks first.
 const solids = cells
   .map((c) => solidFor(c, filled))
-  .sort((a, b) => a.key - b.key)
+  .sort((a, b) => a.key - b.key || a.u - b.u)
 
-// Normalize to a 0-based canvas.
-const allPoints = cells.flatMap((c) => {
-  const pts = [
-    isoPoint(c.x, c.y),
-    isoPoint(c.x + 1, c.y),
-    isoPoint(c.x, c.y + 1),
-    isoPoint(c.x + 1, c.y + 1),
-  ]
-  return pts
-})
+const allPoints = cells.flatMap((c) => [
+  isoPoint(c.x, c.y),
+  isoPoint(c.x + 1, c.y),
+  isoPoint(c.x, c.y + 1),
+  isoPoint(c.x + 1, c.y + 1),
+])
 const minX = Math.min(...allPoints.map((p) => p.x))
 const maxX = Math.max(...allPoints.map((p) => p.x))
 const minY = Math.min(...allPoints.map((p) => p.y))
-const maxY = Math.max(...allPoints.map((p) => p.y)) + DEPTH
+const maxY = Math.max(...allPoints.map((p) => p.y)) + ISO_DEPTH
 
-const shift = `translate(${-minX + PX} ${-minY + PX})`
-const isoW = Math.ceil(maxX - minX + PX * 2)
-const isoH = Math.ceil(maxY - minY + PX * 2)
+const shift = `translate(${-minX + ISO_PAD} ${-minY + ISO_PAD})`
+const isoW = Math.ceil(maxX - minX + ISO_PAD * 2)
+const isoH = Math.ceil(maxY - minY + ISO_PAD * 2)
 
+const frontsPath = solids.map((s) => s.fronts).join("")
 const sidesPath = solids.map((s) => s.sides).join("")
 const topsPath = solids.map((s) => s.top).join("")
 
@@ -260,6 +271,8 @@ write(
 export const ISO_WIDTH = ${isoW}
 export const ISO_HEIGHT = ${isoH}
 export const ISO_TRANSFORM = ${JSON.stringify(shift)}
+export const ISO_FRONTS =
+  "${frontsPath}"
 export const ISO_SIDES =
   "${sidesPath}"
 export const ISO_TOPS =
