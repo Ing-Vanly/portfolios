@@ -1,8 +1,9 @@
 import dynamic from "next/dynamic"
 import Link from "next/link"
+import { decodeEmail } from "@/utils/string"
+import { ArrowUpRightIcon } from "lucide-react"
 
 import { MAIN_NAV } from "@/config/site"
-import { Separator } from "@/components/ui/separator"
 import { BrandMark } from "@/components/brand-mark"
 import { NavDesktop } from "@/components/nav-desktop"
 import { NavItemGitHub } from "@/components/nav-item-github"
@@ -13,6 +14,7 @@ import { sortBookmarksNewestFirst } from "@/features/bookmark/lib/sort"
 import type { BookmarkPreview } from "@/features/bookmark/types"
 import { getAllDocs } from "@/features/doc/data/documents"
 import type { DocPreview } from "@/features/doc/types/document"
+import { USER } from "@/features/portfolio/data/user"
 
 const BrandContextMenu = dynamic(
   () => import("@/components/brand-context-menu")
@@ -38,11 +40,18 @@ export function SiteHeader() {
   }))
 
   return (
-    <header className="sticky top-0 z-50 h-(--header-height) max-w-screen overflow-x-clip bg-background px-2 pt-1">
-      <div className="screen-line-top screen-line-bottom mx-auto flex h-full items-center gap-2 border-x border-x-line pr-2 pl-4 group-has-data-[slot=layout-wide]/layout:container after:z-1 sm:gap-4 md:max-w-3xl">
+    <header className="sticky top-0 z-50 max-w-screen overflow-x-clip border-b border-line bg-background/85 px-2 backdrop-blur-md">
+      <div className="mx-auto flex h-(--header-height) items-center gap-2 group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
         <BrandContextMenu>
-          <Link href="/" aria-label="Home">
-            <BrandMark className="h-6 shrink-0" />
+          <Link
+            href="/"
+            aria-label="Home"
+            className="group flex shrink-0 items-center gap-2.5"
+          >
+            <BrandMark className="h-6 shrink-0 text-foreground transition-transform duration-300 group-hover:-rotate-3" />
+            <span className="hidden font-heading text-xl/none font-medium tracking-tight sm:inline">
+              Ing Vanly<span className="text-accent">.</span>
+            </span>
           </Link>
         </BrandContextMenu>
 
@@ -50,31 +59,25 @@ export function SiteHeader() {
 
         <NavDesktop items={MAIN_NAV} />
 
-        <div className="flex items-center max-sm:*:data-[slot=command-menu-trigger]:hidden">
-          <Separator
-            orientation="vertical"
-            className="mr-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
-          />
-          <CommandMenu
-            docs={docPreviews}
-            blocks={blocks}
-            bookmarks={bookmarkPreviews}
-            enabledHotkeys
-          />
-          <Separator
-            orientation="vertical"
-            className="mx-2 max-sm:hidden data-vertical:h-5 data-vertical:self-center"
-          />
+        <div className="ml-1 flex items-center gap-1">
+          <div className="max-sm:*:data-[slot=command-menu-trigger]:hidden">
+            <CommandMenu
+              docs={docPreviews}
+              blocks={blocks}
+              bookmarks={bookmarkPreviews}
+              enabledHotkeys
+            />
+          </div>
           <NavItemGitHub />
-          <Separator
-            orientation="vertical"
-            className="mx-2 data-vertical:h-5 data-vertical:self-center"
-          />
           <ThemeToggle />
+          <a
+            href={`mailto:${decodeEmail(USER.emailB64)}`}
+            className="ml-1.5 hidden h-8 items-center gap-1 rounded-full bg-accent pr-2.5 pl-3.5 text-sm font-medium text-accent-foreground transition-transform hover:-translate-y-0.5 sm:inline-flex"
+          >
+            Let&apos;s talk
+            <ArrowUpRightIcon className="size-3.5" aria-hidden />
+          </a>
         </div>
-
-        {/* <div className="absolute top-[-3.5px] left-[-4.5px] z-2 flex size-2 border border-line bg-background" /> */}
-        {/* <div className="absolute top-[-3.5px] right-[-4.5px] z-2 flex size-2 border border-line bg-background" /> */}
       </div>
     </header>
   )

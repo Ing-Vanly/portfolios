@@ -1,43 +1,40 @@
-import { unstable_cache } from "next/cache"
+import { GITHUB_USERNAME } from "@/config/site"
+import { Button } from "@/components/ui/button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
-import { SOURCE_CODE_GITHUB_REPO } from "@/config/site"
-import { GitHubStars } from "@/components/github-stars"
-
-const getStargazerCount = unstable_cache(
-  async () => {
-    try {
-      const response = await fetch(
-        `https://api.github.com/repos/${SOURCE_CODE_GITHUB_REPO}`,
-        {
-          headers: {
-            Accept: "application/vnd.github+json",
-            Authorization: `Bearer ${process.env.GITHUB_API_TOKEN}`,
-            "X-GitHub-Api-Version": "2026-03-10",
-          },
-        }
-      )
-
-      if (!response.ok) {
-        return 0
-      }
-
-      const json = (await response.json()) as { stargazers_count?: number }
-      return Number(json?.stargazers_count) || 0
-    } catch {
-      return 0
-    }
-  },
-  ["github-stargazer-count"],
-  { revalidate: 86400 } // Cache for 1 day (86400 seconds)
-)
-
-export async function NavItemGitHub() {
-  const stargazersCount = await getStargazerCount()
-
+export function NavItemGitHub() {
   return (
-    <GitHubStars
-      repo={SOURCE_CODE_GITHUB_REPO}
-      stargazersCount={stargazersCount}
-    />
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            className="rounded-full border-none"
+            variant="ghost"
+            size="icon-sm"
+            nativeButton={false}
+            render={
+              <a
+                href={`https://github.com/${GITHUB_USERNAME}`}
+                target="_blank"
+                rel="noopener"
+                aria-label="GitHub"
+              >
+                <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
+                  <path
+                    d="M12 0C5.37 0 0 5.372 0 11.997 0 17.3 3.438 21.795 8.205 23.38c.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.725-4.042-1.609-4.042-1.609C4.422 17.77 3.633 17.4 3.633 17.4c-1.087-.744.084-.73.084-.73 1.205.085 1.838 1.237 1.838 1.237 1.07 1.834 2.809 1.304 3.495.997.108-.775.417-1.304.76-1.604-2.665-.3-5.466-1.332-5.466-5.929 0-1.31.465-2.38 1.235-3.219-.135-.303-.54-1.523.105-3.175 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.006 2.04.138 3 .404 2.28-1.551 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.608-2.805 5.623-5.475 5.918.42.36.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.284 0 .315.21.69.825.57C20.565 21.79 24 17.291 24 11.997 24 5.372 18.627 0 12 0"
+                    fill="currentColor"
+                  />
+                </svg>
+              </a>
+            }
+          />
+        }
+      />
+      <TooltipContent>GitHub</TooltipContent>
+    </Tooltip>
   )
 }

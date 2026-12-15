@@ -43,7 +43,7 @@ export function ThemeToggle() {
       <TooltipTrigger
         render={
           <Button
-            className="relative touch-manipulation border-none"
+            className="relative touch-manipulation rounded-full border-none"
             variant="ghost"
             size="icon-sm"
             aria-label="Toggle mode"
