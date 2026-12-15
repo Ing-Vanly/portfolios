@@ -27,9 +27,9 @@ export const USER: User = {
       website: "https://ingvanly.dev",
     },
   ],
-  about: `- I’m a Full Stack Developer with experience building web applications using Laravel, Vue.js, React.js, WordPress, and MySQL.
-- I focus on backend API development, database design, and system integration.
-- I’m passionate about delivering scalable, user-friendly solutions and contributing to innovative digital products.
+  about: `- I’m a developer who cares about the small details that make a product feel right.
+- I build web applications end to end, from the database to the last pixel.
+- I’m currently exploring design engineering and open source.
 `,
   avatar: "/images/avatar-outline.svg",
   avatarOutline: "/images/avatar-outline.svg",
