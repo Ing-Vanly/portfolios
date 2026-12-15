@@ -19,7 +19,10 @@ export function Nav({
   return (
     <nav
       data-active-id={activeId}
-      className={cn("flex items-center gap-1", className)}
+      className={cn(
+        "flex items-center gap-0.5 rounded-full border border-line bg-card/70 p-1 shadow-[0_10px_30px_-18px_oklch(0.3_0.04_60/0.5)] backdrop-blur-md",
+        className
+      )}
     >
       {items.map(({ title, href }) => {
         const isActive = exactMatch
@@ -50,8 +53,8 @@ export function NavItem({
   return (
     <Link
       className={cn(
-        "relative rounded-full px-3 py-1.5 text-sm font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground",
-        "after:absolute after:inset-x-3 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
+        "rounded-full px-3.5 py-1.5 text-sm font-medium tracking-wide text-muted-foreground transition-colors hover:text-foreground",
+        "aria-[current=page]:bg-foreground aria-[current=page]:text-background aria-[current=page]:shadow-sm aria-[current=page]:hover:text-background",
         className
       )}
       {...props}
