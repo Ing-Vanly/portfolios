@@ -196,8 +196,8 @@ const ISO_PAD = 20
 
 function isoPoint(u, v) {
   return {
-    x: (u - v) * ISO_CELL * ISO_COS,
-    y: -(u + v) * ISO_CELL * 0.5,
+    x: (u + v) * ISO_CELL * ISO_COS,
+    y: (v - u) * ISO_CELL * 0.5,
   }
 }
 
@@ -212,9 +212,9 @@ function solidFor(cell, filled) {
 
   const fronts = []
   const sides = []
-  if (!filled.has(`${u + 1},${v}`)) {
+  if (!filled.has(`${u - 1},${v}`)) {
     fronts.push(
-      `M${p10.x} ${p10.y}L${p11.x} ${p11.y}L${p11.x} ${p11.y + ISO_DEPTH}L${p10.x} ${p10.y + ISO_DEPTH}Z`
+      `M${p00.x} ${p00.y}L${p01.x} ${p01.y}L${p01.x} ${p01.y + ISO_DEPTH}L${p00.x} ${p00.y + ISO_DEPTH}Z`
     )
   }
   if (!filled.has(`${u},${v + 1}`)) {
@@ -227,7 +227,7 @@ function solidFor(cell, filled) {
     top,
     fronts: fronts.join(""),
     sides: sides.join(""),
-    key: u + v,
+    key: v - u,
     u,
   }
 }
@@ -244,7 +244,7 @@ const filled = new Set(cells.map((c) => `${c.x},${c.y}`))
 // Painter's order: farthest blocks first.
 const solids = cells
   .map((c) => solidFor(c, filled))
-  .sort((a, b) => a.key - b.key || a.u - b.u)
+  .sort((a, b) => a.key - b.key || b.u - a.u)
 
 const allPoints = cells.flatMap((c) => [
   isoPoint(c.x, c.y),
@@ -267,7 +267,7 @@ const topsPath = solids.map((s) => s.top).join("")
 
 // Top-right-most top vertex, for the 30-degree angle annotation.
 const candidates = cells.map((c) => {
-  const p = isoPoint(c.x + 1, c.y + 1)
+  const p = isoPoint(c.x + 1, c.y)
   return { x: p.x - minX + ISO_PAD, y: p.y - minY + ISO_PAD }
 })
 const angleVertex = candidates.reduce((best, cur) =>
