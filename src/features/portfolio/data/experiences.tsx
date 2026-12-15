@@ -49,7 +49,14 @@ export const EXPERIENCES: Experience[] = [
 - Learned and applied MVC architecture and backend best practices.
 - Assisted in integrating frontend interfaces with backend APIs.
 - Collaborated with frontend developers to ensure proper data flow and UI functionality.`,
-        skills: ["Laravel", "PHP", "RESTful APIs", "MySQL", "MVC", "Testing"],
+        skills: [
+          "Laravel",
+          "PHP",
+          "RESTful APIs",
+          "MySQL",
+          "Debugging",
+          "Quality Assurance",
+        ],
         isExpanded: false,
       },
     ],
