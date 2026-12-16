@@ -10,6 +10,7 @@ import { FloatingCarbonAds } from "@/components/floating-carbon-ads"
 import { Blog } from "@/features/portfolio/components/blog"
 import { Education } from "@/features/portfolio/components/education"
 import { Experiences } from "@/features/portfolio/components/experiences"
+import { GitHubContributions } from "@/features/portfolio/components/github-contributions"
 import { Hello } from "@/features/portfolio/components/hello"
 import { Overview } from "@/features/portfolio/components/overview"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
@@ -48,6 +49,7 @@ export default function HomePage() {
 
           <Overview />
           <SocialLinks />
+          <GitHubContributions />
           <Separator />
 
           <Hello />

@@ -3,6 +3,7 @@ import { addQueryParams } from "@/utils/url"
 
 import { UTM_PARAMS } from "@/config/site"
 import { cn } from "@/lib/utils"
+import { TimelineProgress } from "@/components/timeline-progress"
 
 import type { Experience } from "../../types/experiences"
 import { ExperiencePositionItem } from "./experience-position-item"
@@ -81,9 +82,14 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
         </div>
       </div>
 
-      <div className="relative space-y-4 before:absolute before:left-3 before:h-full before:w-px before:bg-border">
-        {experience.positions.map((position) => (
-          <ExperiencePositionItem key={position.id} position={position} />
+      <div className="relative space-y-4 before:absolute before:top-0 before:bottom-2.5 before:left-3 before:w-px before:bg-border">
+        <TimelineProgress className="left-3" />
+        {experience.positions.map((position, index) => (
+          <ExperiencePositionItem
+            key={position.id}
+            position={position}
+            showBranch={index < experience.positions.length - 1}
+          />
         ))}
       </div>
     </div>

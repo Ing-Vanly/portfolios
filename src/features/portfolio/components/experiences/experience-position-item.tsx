@@ -19,8 +19,10 @@ import type { ExperiencePosition } from "@/features/portfolio/types/experiences"
 
 export function ExperiencePositionItem({
   position,
+  showBranch = false,
 }: {
   position: ExperiencePosition
+  showBranch?: boolean
 }) {
   const { start, end } = position.employmentPeriod
   const duration = position.durationLabel ?? formatDuration(start, end)
@@ -31,10 +33,6 @@ export function ExperiencePositionItem({
       defaultOpen={position.isExpanded}
       disabled={!position.description}
     >
-      <div className="pointer-events-none absolute bottom-0 left-3 hidden size-4 bg-background group-last/experience-position:flex">
-        <span className="size-full -translate-y-2.25 border-b border-l" />
-      </div>
-
       <CollapsibleTrigger
         className={cn(
           "group block w-full text-left",
@@ -106,19 +104,32 @@ export function ExperiencePositionItem({
         )}
       </CollapsibleContent>
 
-      {Array.isArray(position.skills) &&
-        position.skills.length > 0 &&
-        (position.skills.length >= 8 ? (
-          <TagMarquee items={position.skills} className="pt-3 pl-9" />
-        ) : (
-          <ul className="flex flex-wrap gap-1.5 pt-3 pl-9">
-            {position.skills.map((skill, index) => (
-              <li key={index} className="flex">
-                <Tag>{skill}</Tag>
-              </li>
-            ))}
-          </ul>
-        ))}
+      {Array.isArray(position.skills) && position.skills.length > 0 && (
+        <div className="relative">
+          {position.skills.length >= 8 ? (
+            <TagMarquee items={position.skills} className="pt-3 pl-9" />
+          ) : (
+            <ul className="flex flex-wrap gap-1.5 pt-3 pl-9">
+              {position.skills.map((skill, index) => (
+                <li key={index} className="flex">
+                  <Tag>{skill}</Tag>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* Lit by TimelineProgress once its fill passes this row. */}
+          {showBranch && (
+            <span
+              data-timeline-branch
+              aria-hidden
+              className="pointer-events-none absolute bottom-2.5 left-3 h-px w-6 bg-accent opacity-0 shadow-[0_0_8px_var(--accent)] transition-opacity duration-150 ease-out data-[active=true]:opacity-100"
+            >
+              <span className="absolute top-1/2 right-0 size-2 translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)] ring-2 ring-accent/30" />
+            </span>
+          )}
+        </div>
+      )}
 
       {position.certificateUrl && (
         <a

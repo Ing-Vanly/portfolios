@@ -111,6 +111,28 @@ export function TechStack() {
           }
         )}
       </div>
+
+      <div className="space-y-3 border-t border-line py-6">
+        <Marquee>
+          <MarqueeContent speed={26} direction="left">
+            {PILL_SKILLS.filter((_, index) => index % 2 === 0).map((skill) => (
+              <MarqueeItem key={`row1-${skill}`} className="mx-1.5">
+                <StackPill title={skill} />
+              </MarqueeItem>
+            ))}
+          </MarqueeContent>
+        </Marquee>
+
+        <Marquee>
+          <MarqueeContent speed={22} direction="right">
+            {PILL_SKILLS.filter((_, index) => index % 2 === 1).map((skill) => (
+              <MarqueeItem key={`row2-${skill}`} className="mx-1.5">
+                <StackPill title={skill} />
+              </MarqueeItem>
+            ))}
+          </MarqueeContent>
+        </Marquee>
+      </div>
     </Panel>
   )
 }
@@ -134,3 +156,44 @@ const MARQUEE_SKILLS = Array.from(
     ...TECH_STACK.flatMap((item) => [item.title]),
   ])
 )
+
+const PILL_SKILLS = [
+  "PHP",
+  "Laravel",
+  "Vue.js",
+  "React",
+  "JavaScript",
+  "TypeScript",
+  "MySQL",
+  "PostgreSQL",
+  "MongoDB",
+  "Redis",
+  "Tailwind CSS",
+  "WordPress",
+  "Flutter",
+  "Python",
+  "Node.js",
+  "Docker",
+  "Git",
+  "GitHub",
+  "nginx",
+  "Vercel",
+]
+
+const STACK_ICON_BY_TITLE = new Map(
+  TECH_STACK.map((item) => [item.title, item.icon])
+)
+
+function StackPill({ title }: { title: string }) {
+  const icon = STACK_ICON_BY_TITLE.get(title)
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card/40 px-4 py-1.5 text-sm whitespace-nowrap text-foreground/80 transition-colors hover:border-accent/60 hover:text-foreground [&_svg]:size-4 [&_svg]:text-muted-foreground">
+      {icon ?? (
+        <span className="flex size-4 items-center justify-center rounded-sm bg-muted font-mono text-[9px] font-bold text-muted-foreground">
+          {title.slice(0, 2)}
+        </span>
+      )}
+      {title}
+    </span>
+  )
+}

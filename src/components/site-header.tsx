@@ -6,6 +6,7 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { MAIN_NAV } from "@/config/site"
 import { BrandMark } from "@/components/brand-mark"
 import { NavDesktop } from "@/components/nav-desktop"
+import { ScrollProgress } from "@/components/scroll-progress"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { USER } from "@/features/portfolio/data/user"
 
@@ -40,6 +41,7 @@ export function SiteHeader() {
           </a>
         </div>
       </div>
+      <ScrollProgress />
     </header>
   )
 }

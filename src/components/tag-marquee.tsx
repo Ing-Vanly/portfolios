@@ -5,7 +5,6 @@ import { Tag } from "@/components/ui/tag"
 import {
   Marquee,
   MarqueeContent,
-  MarqueeFade,
   MarqueeItem,
 } from "@/components/kibo-ui/marquee"
 
@@ -18,9 +17,8 @@ export function TagMarquee({
 }) {
   return (
     <div className={cn("min-w-0", className)}>
-      <Marquee>
-        <MarqueeFade side="left" className="w-8" />
-        <MarqueeFade side="right" className="w-8" />
+      {/* A mask fades the edges cleanly; an overlay fade leaves a visible box over hovered tags. */}
+      <Marquee className="mask-[linear-gradient(to_right,transparent,black_2rem,black_calc(100%-2rem),transparent)]">
         <MarqueeContent speed={26}>
           {items.map((item) => (
             <MarqueeItem key={item} className="mx-1">
