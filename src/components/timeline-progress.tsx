@@ -38,7 +38,7 @@ export function TimelineProgress({
       const rect = parent.getBoundingClientRect()
       const railRect = container.getBoundingClientRect()
       const vh = window.innerHeight
-      const raw = (vh - rect.top) / Math.max(rect.height, 1)
+      const raw = (vh * 0.85 - rect.top) / (vh * 0.35)
       const progress = Math.min(1, Math.max(0, raw))
 
       const v = Math.min(1, progress / SPLIT)

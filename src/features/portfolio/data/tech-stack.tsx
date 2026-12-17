@@ -423,11 +423,9 @@ const STACK_KEYS = new Set([
   "bun",
   "postgresql",
   "mongodb",
-  "redis",
   "git",
   "github",
   "docker",
-  "nginx",
   "vercel",
 ])
 

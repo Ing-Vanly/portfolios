@@ -1,5 +1,6 @@
 import { USER } from "@/features/portfolio/data/user"
 
+import { CoverSpotlight } from "./cover-spotlight"
 import { ProfileTaglines } from "./profile-taglines"
 import { PronounceMyName } from "./pronounce-my-name"
 
@@ -13,6 +14,7 @@ export function ProfileHeader() {
           className="block h-36 w-full object-cover select-none sm:h-48"
         />
         <div className="pointer-events-none absolute inset-0 inset-ring-1 inset-ring-black/10 dark:inset-ring-white/10" />
+        <CoverSpotlight />
       </div>
 
       <div className="relative flex flex-col gap-4 px-4 pb-4 sm:flex-row sm:items-end sm:gap-5">

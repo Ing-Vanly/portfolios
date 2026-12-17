@@ -1,11 +1,11 @@
+import { CloudIcon, DatabaseIcon, KeyRoundIcon, ServerIcon } from "lucide-react"
+
 import {
   Marquee,
   MarqueeContent,
-  MarqueeFade,
   MarqueeItem,
 } from "@/components/kibo-ui/marquee"
 
-import { EXPERIENCES } from "../data/experiences"
 import { TECH_STACK } from "../data/tech-stack"
 import type { TechStack as TechStackType } from "../types/tech-stack"
 import { Panel, PanelHeader, PanelTitle } from "./panel"
@@ -22,41 +22,6 @@ export function TechStack() {
           <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
-
-      <div className="relative overflow-hidden border-b border-line py-8">
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 rotate-[1.8deg] opacity-50">
-          <Marquee className="py-1.5">
-            <MarqueeContent speed={22} direction="right">
-              {MARQUEE_SKILLS.map((skill) => (
-                <MarqueeItem
-                  key={`ghost-${skill}`}
-                  className="mx-0 flex items-center"
-                >
-                  <span className="px-4 font-mono text-sm font-semibold tracking-wide whitespace-nowrap text-transparent uppercase [-webkit-text-stroke:1px_var(--muted-foreground)]">
-                    {skill}
-                  </span>
-                  <span className="text-sm text-muted-foreground/60">✦</span>
-                </MarqueeItem>
-              ))}
-            </MarqueeContent>
-          </Marquee>
-        </div>
-
-        <div className="-mx-4 rotate-[-2.5deg] sm:-mx-6">
-          <Marquee className="bg-accent py-2.5 text-accent-foreground">
-            <MarqueeContent speed={34} direction="left">
-              {MARQUEE_SKILLS.map((skill) => (
-                <MarqueeItem key={skill} className="mx-0 flex items-center">
-                  <span className="px-4 text-base font-semibold tracking-wide whitespace-nowrap uppercase">
-                    {skill}
-                  </span>
-                  <span className="text-accent-foreground/70">✦</span>
-                </MarqueeItem>
-              ))}
-            </MarqueeContent>
-          </Marquee>
-        </div>
-      </div>
 
       <div className="relative [--badge-height:--spacing(6)] [--col-left-width:--spacing(48)]">
         <div
@@ -148,15 +113,6 @@ function groupByCategory(
   }, {})
 }
 
-const MARQUEE_SKILLS = Array.from(
-  new Set([
-    ...EXPERIENCES.flatMap((experience) =>
-      experience.positions.flatMap((position) => position.skills ?? [])
-    ),
-    ...TECH_STACK.flatMap((item) => [item.title]),
-  ])
-)
-
 const PILL_SKILLS = [
   "PHP",
   "Laravel",
@@ -167,7 +123,10 @@ const PILL_SKILLS = [
   "MySQL",
   "PostgreSQL",
   "MongoDB",
-  "Redis",
+  "AWS",
+  "Cloudflare",
+  "Clerk",
+  "Neon",
   "Tailwind CSS",
   "WordPress",
   "Flutter",
@@ -176,16 +135,22 @@ const PILL_SKILLS = [
   "Docker",
   "Git",
   "GitHub",
-  "nginx",
   "Vercel",
 ]
+
+const EXTRA_ICONS: Record<string, React.ReactNode> = {
+  AWS: <ServerIcon />,
+  Cloudflare: <CloudIcon />,
+  Clerk: <KeyRoundIcon />,
+  Neon: <DatabaseIcon />,
+}
 
 const STACK_ICON_BY_TITLE = new Map(
   TECH_STACK.map((item) => [item.title, item.icon])
 )
 
 function StackPill({ title }: { title: string }) {
-  const icon = STACK_ICON_BY_TITLE.get(title)
+  const icon = STACK_ICON_BY_TITLE.get(title) ?? EXTRA_ICONS[title]
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card/40 px-4 py-1.5 text-sm whitespace-nowrap text-foreground/80 transition-colors hover:border-accent/60 hover:text-foreground [&_svg]:size-4 [&_svg]:text-muted-foreground">
       {icon ?? (
